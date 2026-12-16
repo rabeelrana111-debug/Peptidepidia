@@ -1,32 +1,424 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peptidepidia</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background: #f8f9fa;
-            color: #333;
-        }
-        .container {
-            text-align: center;
-            padding: 2rem;
-        }
-        h1 { color: #2c5282; }
-        p { color: #666; font-size: 1.1rem; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peptidepidia — Your Comprehensive Peptide Research Database</title>
+  <meta name="description" content="Evidence-based peptide guides, dosing protocols, safety profiles, and research tools. Explore 50+ peptide profiles in one searchable database.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a84c'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='900' fill='%230a0a0a'>Pp</text></svg>">
 </head>
 <body>
-    <div class="container">
-        <h1>Peptidepidia</h1>
-        <p>Deployment successful. Site is live.</p>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">Pp</div>
+        Peptidepidia
+      </a>
+
+      <nav class="nav">
+        <a href="#guides" class="nav-link">
+          <span class="nav-num">01</span> Peptide Guides
+        </a>
+        <a href="#categories" class="nav-link">
+          <span class="nav-num">02</span> GLP-1 Directory
+        </a>
+        <a href="#dosing" class="nav-link">
+          <span class="nav-num">03</span> Dosing Reference
+        </a>
+        <a href="#" class="nav-link">
+          <span class="nav-num">04</span> Research Tools
+          <span class="nav-badge">New</span>
+        </a>
+      </nav>
+
+      <button class="header-search-btn" aria-label="Search">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="m16 16-4-4"/></svg>
+      </button>
+
+      <button class="mobile-menu-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="section-label">Research Library Updated Regularly</p>
+          <h1 class="hero-title">Your definitive resource for <span>peptide</span> research</h1>
+          <p class="hero-desc">Comprehensive dosing references, mechanism breakdowns, clinical evidence summaries, and practical comparison tools — organized in a single searchable knowledge base.</p>
+        </div>
+
+        <div class="hero-cta-card">
+          <div class="cta-partner-label">
+            <span>Spotlight</span>
+            <span>Research Highlight</span>
+          </div>
+          <h3 class="cta-title">GLP-1 Receptor Agonist Comparison</h3>
+          <p class="cta-features">Side-by-side analysis of efficacy data, titration schedules, and reported outcomes across all major GLP-1 compounds.</p>
+          <a href="#" class="cta-btn">
+            View Full Comparison
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-bar">
+        <div class="search-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <input type="text" class="search-input" placeholder="Search peptides (e.g. BPC-157, Semaglutide, Tirzepatide...)">
+        <div class="search-actions">
+          <a href="#categories" class="search-link">Browse All →</a>
+          <a href="#dosing" class="search-link">Dosing Charts →</a>
+          <button class="search-btn">Search</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-value">50+</span>
+          <span class="stat-label">Peptide Profiles</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Research-Backed</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">Free</span>
+          <span class="stat-label">Open Access</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="categories-header">
+        <div>
+          <p class="section-label">Peptides By Objective</p>
+          <h2 class="section-title">Choose your research path</h2>
+          <p class="section-subtitle">Select the outcome you want to explore, then compare peptide mechanisms, evidence quality, dosing protocols, and safety considerations side by side.</p>
+        </div>
+        <a href="#" class="browse-link">
+          Explore All Peptides
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M6 8h4M8 6l2 2-2 2"/></svg>
+        </a>
+      </div>
+
+      <div class="cat-grid">
+        <!-- Featured Card -->
+        <div class="cat-card cat-card--featured">
+          <div class="cat-badge-line">
+            <span class="cat-num">01</span>
+            <span class="cat-line"></span>
+            <span class="cat-label">Body Composition</span>
+          </div>
+          <div>
+            <span class="cat-card--featured cat-badge-label">Most Explored Topic</span>
+            <h3 class="cat-name">Weight management & metabolic health</h3>
+            <p class="cat-desc">Dive into GLP-1 receptor agonists, appetite-regulating peptides, and metabolic compounds with detailed evidence reviews covering each stage of clinical research.</p>
+            <div class="cat-tags">
+              <span class="cat-tag">Semaglutide</span>
+              <span class="cat-tag">Tirzepatide</span>
+              <span class="cat-tag">Retatrutide</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="cat-card">
+          <div class="cat-header">
+            <div class="cat-badge-line">
+              <span class="cat-num">02</span>
+              <span class="cat-line"></span>
+              <span class="cat-label">Growth & Strength</span>
+            </div>
+            <div class="cat-arrow">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg>
+            </div>
+          </div>
+          <h3 class="cat-name">Muscle growth & physical performance</h3>
+          <p class="cat-desc">Review growth-hormone secretagogues, strength-related peptides, body-recomposition research, and recovery-enhancing compounds.</p>
+          <div class="cat-tags">
+            <span class="cat-tag">CJC-1295</span>
+            <span class="cat-tag">Ipamorelin</span>
+            <span class="cat-tag">IGF-1</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="cat-card">
+          <div class="cat-header">
+            <div class="cat-badge-line">
+              <span class="cat-num">03</span>
+              <span class="cat-line"></span>
+              <span class="cat-label">Recovery Science</span>
+            </div>
+            <div class="cat-arrow">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg>
+            </div>
+          </div>
+          <h3 class="cat-name">Tissue repair & injury recovery</h3>
+          <p class="cat-desc">Explore peptides studied for connective-tissue healing, reducing inflammatory responses, accelerating wound closure, and supporting joint health.</p>
+          <div class="cat-tags">
+            <span class="cat-tag">BPC-157</span>
+            <span class="cat-tag">TB-500</span>
+            <span class="cat-tag">GHK-Cu</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="cat-card">
+          <div class="cat-header">
+            <div class="cat-badge-line">
+              <span class="cat-num">04</span>
+              <span class="cat-line"></span>
+              <span class="cat-label">Cellular Wellness</span>
+            </div>
+            <div class="cat-arrow">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg>
+            </div>
+          </div>
+          <h3 class="cat-name">Longevity & age-related research</h3>
+          <p class="cat-desc">Browse studies on healthy aging, mitochondrial function, cellular resilience, telomere biology, and neuroprotective peptide compounds.</p>
+          <div class="cat-tags">
+            <span class="cat-tag">Epitalon</span>
+            <span class="cat-tag">MOTS-c</span>
+            <span class="cat-tag">Humanin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section class="articles" id="guides">
+    <div class="container">
+      <div class="articles-header">
+        <div>
+          <p class="section-label">Research Library</p>
+          <h2 class="section-title">Recent Publications</h2>
+        </div>
+        <a href="#" class="view-all">
+          View Full Archive
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <p class="articles-subline">In-depth Guides · Evidence Reviews · Practical Comparisons</p>
+
+      <div class="articles-grid">
+        <!-- Featured Article -->
+        <a href="#" class="featured-article">
+          <div class="featured-img">
+            <div class="featured-img-icon"></div>
+            <div class="featured-badges">
+              <span class="badge badge--gold">Featured</span>
+              <span class="badge badge--dark">Research Guide</span>
+            </div>
+            <div class="featured-read">
+              2024 · 12 min read
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </div>
+          </div>
+          <div class="featured-body">
+            <h3 class="featured-title">Dual and Triple Incretin Agonists: How Multi-Target Peptides Are Reshaping Metabolic Research</h3>
+            <p class="featured-excerpt">An evidence-based look at how compounds targeting GLP-1, GIP, and glucagon receptors simultaneously are producing weight-loss outcomes that surpass single-target approaches in recent trials...</p>
+          </div>
+        </a>
+
+        <!-- Article List -->
+        <div class="article-list">
+          <a href="#" class="article-item">
+            <div>
+              <div class="article-meta">
+                <span class="article-badge">Clinical Review</span>
+                <span class="article-date">2024</span>
+                <span class="article-read-time">· 14 min</span>
+              </div>
+              <h3 class="article-title">What Researchers Actually Found When Testing NF-27 in Animal Models</h3>
+            </div>
+            <div class="article-arrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </div>
+          </a>
+
+          <a href="#" class="article-item">
+            <div>
+              <div class="article-meta">
+                <span class="article-badge">Practical Guide</span>
+                <span class="article-date">2024</span>
+                <span class="article-read-time">· 11 min</span>
+              </div>
+              <h3 class="article-title">Navigating NAD+ Therapy Options: Clinics, Telehealth Services, and At-Home Protocols</h3>
+            </div>
+            <div class="article-arrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </div>
+          </a>
+
+          <a href="#" class="article-item">
+            <div>
+              <div class="article-meta">
+                <span class="article-badge">User Reports</span>
+                <span class="article-date">2024</span>
+                <span class="article-read-time">· 14 min</span>
+              </div>
+              <h3 class="article-title">Community Experiences with GHK-Cu: Compiling Reports from Online Research Forums</h3>
+            </div>
+            <div class="article-arrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </div>
+          </a>
+
+          <a href="#" class="article-item">
+            <div>
+              <div class="article-meta">
+                <span class="article-badge">Deep Dive</span>
+                <span class="article-date">2024</span>
+                <span class="article-read-time">· 14 min</span>
+              </div>
+              <h3 class="article-title">PT-141 for Women: Examining the FDA-Approved Application and Off-Label Research</h3>
+            </div>
+            <div class="article-arrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </div>
+          </a>
+
+          <a href="#" class="article-item">
+            <div>
+              <div class="article-meta">
+                <span class="article-badge">Comparison</span>
+                <span class="article-date">2024</span>
+                <span class="article-read-time">· 10 min</span>
+              </div>
+              <h3 class="article-title">5-Amino-1MQ: Oral vs Injectable Routes — Bioavailability and Absorption Evidence</h3>
+            </div>
+            <div class="article-arrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOSING CHARTS -->
+  <section class="dosing" id="dosing">
+    <div class="container">
+      <div class="dosing-header">
+        <div class="dosing-label">04 · Dosing Reference Charts</div>
+        <a href="#" class="view-all">
+          50+ Profiles
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <div class="dosing-grid">
+        <a href="#" class="dosing-chip">5-Amino-1MQ</a>
+        <a href="#" class="dosing-chip">AOD-9604</a>
+        <a href="#" class="dosing-chip">BPC-157</a>
+        <a href="#" class="dosing-chip">Cagrilintide</a>
+        <a href="#" class="dosing-chip">CJC-1295</a>
+        <a href="#" class="dosing-chip">DSIP</a>
+        <a href="#" class="dosing-chip">Enclomiphene</a>
+        <a href="#" class="dosing-chip">Epitalon</a>
+        <a href="#" class="dosing-chip">FOXO4-DRI</a>
+        <a href="#" class="dosing-chip">GHK-Cu</a>
+        <a href="#" class="dosing-chip">Glutathione</a>
+        <a href="#" class="dosing-chip">HCG</a>
+        <a href="#" class="dosing-chip">IGF-1 LR3</a>
+        <a href="#" class="dosing-chip">Ipamorelin</a>
+        <a href="#" class="dosing-chip">Kisspeptin</a>
+        <a href="#" class="dosing-chip">KPV</a>
+        <a href="#" class="dosing-chip">Melanotan</a>
+        <a href="#" class="dosing-chip">MK-677</a>
+        <a href="#" class="dosing-chip">MOTS-c</a>
+        <a href="#" class="dosing-chip">NAD+</a>
+        <a href="#" class="dosing-chip">PT-141</a>
+        <a href="#" class="dosing-chip">Retatrutide</a>
+        <a href="#" class="dosing-chip">Selank</a>
+        <a href="#" class="dosing-chip">Semaglutide</a>
+        <a href="#" class="dosing-chip">Semax</a>
+        <a href="#" class="dosing-chip">Sermorelin</a>
+        <a href="#" class="dosing-chip">SS-31</a>
+        <a href="#" class="dosing-chip">TB-500</a>
+        <a href="#" class="dosing-chip">Tesamorelin</a>
+        <a href="#" class="dosing-chip">Thymosin Alpha-1</a>
+        <a href="#" class="dosing-chip">Tirzepatide</a>
+        <a href="#" class="dosing-chip">Zepbound</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo">
+            <div class="logo-icon">Pp</div>
+            Peptidepidia
+          </a>
+          <p class="footer-desc">Research-driven peptide guides, dosing references, and evidence summaries for informed exploration of peptide science.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">01 · Explore</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">Peptide Guides</a>
+            <a href="#" class="footer-link">Oral Peptides</a>
+            <a href="#" class="footer-link">HRT Reference</a>
+            <a href="#" class="footer-link">TRT Reference</a>
+            <a href="#" class="footer-link">Blog</a>
+            <a href="#" class="footer-link">Dosing Charts</a>
+            <a href="#" class="footer-link">Research Tools</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">02 · GLP-1</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">GLP-1 Overview</a>
+            <a href="#" class="footer-link">GLP-1 Programs</a>
+            <a href="#" class="footer-link">GLP-1 Reviews</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">03 · Company</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">About</a>
+            <a href="#" class="footer-link">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2024 Peptidepidia</span>
+        <div class="footer-legal">
+          <a href="#">Disclaimer</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Affiliate Disclosure</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
