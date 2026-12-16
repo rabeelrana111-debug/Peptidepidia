@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peptide Calculators — Peptidepidia</title>
-  <meta name="description" content="Free peptide reconstitution calculator, dosing calculator, and unit converter. Calculate exactly how much bacteriostatic water to use and how many units to draw.">
+  <title>Peptide Calculator — Peptidepidia</title>
+  <meta name="description" content="Free peptide reconstitution calculator. Enter your vial size and dose to see how much bacteriostatic water to add and how many units to draw into your syringe.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,9 +23,9 @@
       </a>
       <nav class="nav">
         <a href="/" class="nav-link"><span class="nav-num">01</span> Peptide Guides</a>
-        <a href="/#categories" class="nav-link"><span class="nav-num">02</span> GLP-1 Directory</a>
+        <a href="/peptides.html" class="nav-link"><span class="nav-num">02</span> Explore Peptides</a>
         <a href="/calculators.html" class="nav-link" style="color:var(--gold)"><span class="nav-num">03</span> Calculators</a>
-        <a href="/#dosing" class="nav-link"><span class="nav-num">04</span> Dosing Reference</a>
+        <a href="https://avidpeptides.com/shop/" class="nav-shop" target="_blank">Shop Peptides</a>
       </nav>
       <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -34,288 +34,615 @@
   <!-- HERO -->
   <section class="calc-hero">
     <div class="container">
-      <p class="section-label">Free Research Tools</p>
-      <h1 class="section-title">Peptide Calculators</h1>
-      <p class="section-subtitle">Reconstitution volumes, syringe dosing, and unit conversions — calculated instantly with no guesswork.</p>
-
-      <div class="calc-tabs">
-        <button class="calc-tab active" data-tab="reconstitution">Reconstitution</button>
-        <button class="calc-tab" data-tab="dosing">Dosing</button>
-        <button class="calc-tab" data-tab="converter">Unit Converter</button>
+      <div class="calc-hero-inner">
+        <div class="calc-hero-text">
+          <p class="calc-hero-label">FREE RECONSTITUTION TOOL &middot; NO SIGNUP &middot; Updated December 2026</p>
+          <h1 class="calc-hero-title">Peptide Calculator</h1>
+          <p class="calc-hero-desc">Enter your vial size and dose to see how much bacteriostatic water to add and how many units to draw into your syringe.</p>
+        </div>
+        <div class="calc-hero-visual">
+          <div class="syringe-illustration">
+            <svg viewBox="0 0 120 200" width="120" height="200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="45" y="10" width="30" height="8" rx="2" fill="#333"/>
+              <rect x="48" y="18" width="24" height="12" rx="1" fill="#444"/>
+              <rect x="40" y="30" width="40" height="130" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+              <rect x="44" y="34" width="32" height="122" rx="2" fill="#111"/>
+              <rect x="44" y="100" width="32" height="56" rx="0" fill="var(--gold)" opacity="0.3"/>
+              <line x1="42" y1="50" x2="46" y2="50" stroke="#555" stroke-width="1"/>
+              <line x1="42" y1="70" x2="46" y2="70" stroke="#555" stroke-width="1"/>
+              <line x1="42" y1="90" x2="46" y2="90" stroke="#555" stroke-width="1"/>
+              <line x1="42" y1="110" x2="46" y2="110" stroke="#555" stroke-width="1"/>
+              <line x1="42" y1="130" x2="46" y2="130" stroke="#555" stroke-width="1"/>
+              <line x1="42" y1="150" x2="46" y2="150" stroke="#555" stroke-width="1"/>
+              <text x="38" y="53" fill="#666" font-size="7" text-anchor="end">50</text>
+              <text x="38" y="73" fill="#666" font-size="7" text-anchor="end">40</text>
+              <text x="38" y="93" fill="#666" font-size="7" text-anchor="end">30</text>
+              <text x="38" y="113" fill="#666" font-size="7" text-anchor="end">20</text>
+              <text x="38" y="133" fill="#666" font-size="7" text-anchor="end">10</text>
+              <text x="38" y="153" fill="#666" font-size="7" text-anchor="end">0</text>
+              <rect x="58" y="160" width="4" height="35" rx="1" fill="#888"/>
+              <polygon points="60,195 56,200 64,200" fill="#999"/>
+            </svg>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CALCULATORS -->
-  <section class="calc-section">
+  <!-- MAIN CALCULATOR -->
+  <section class="calc-main">
     <div class="container">
+      <div class="calc-layout">
 
-      <!-- RECONSTITUTION CALCULATOR -->
-      <div class="calc-panel active" id="reconstitution">
-        <div class="calc-grid">
-          <div class="calc-form">
-            <div class="calc-form-header">
-              <div class="calc-form-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3v2m6-2v2M9 5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H9zm0 7h6m-6 3h4"/></svg>
-              </div>
-              <div>
-                <h2 class="calc-form-title">Reconstitution Calculator</h2>
-                <p class="calc-form-desc">Determine how much bacteriostatic water to add to your peptide vial for a specific concentration per tick mark.</p>
-              </div>
+        <!-- LEFT: INPUTS -->
+        <div class="calc-inputs">
+
+          <!-- Peptide Selector -->
+          <div class="calc-field">
+            <div class="calc-field-label">
+              <span>Peptide</span>
+              <span class="calc-field-hint" title="Select a peptide to auto-fill common values">&#9432;</span>
             </div>
-
-            <div class="form-group">
-              <label class="form-label">Peptide Amount in Vial</label>
-              <div class="input-row">
-                <input type="number" class="form-input" id="recon-peptide-amount" value="5" min="0" step="0.1">
-                <select class="form-select" id="recon-peptide-unit">
-                  <option value="mg">mg</option>
-                  <option value="mcg">mcg</option>
-                  <option value="iu">IU</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Desired Dose Per Tick (10 units on insulin syringe)</label>
-              <div class="input-row">
-                <input type="number" class="form-input" id="recon-dose-per-tick" value="250" min="0" step="1">
-                <select class="form-select" id="recon-dose-unit">
-                  <option value="mcg">mcg</option>
-                  <option value="mg">mg</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Syringe Size</label>
-              <select class="form-select form-select--full" id="recon-syringe">
-                <option value="100">1 mL (100 units) — Standard Insulin Syringe</option>
-                <option value="50">0.5 mL (50 units)</option>
-                <option value="30">0.3 mL (30 units)</option>
+            <div class="calc-field-row">
+              <select class="calc-select calc-select--wide" id="peptide-select">
+                <option value="custom">Custom</option>
+                <option value="bpc157" selected>BPC-157</option>
+                <option value="tb500">TB-500</option>
+                <option value="semaglutide">Semaglutide</option>
+                <option value="tirzepatide">Tirzepatide</option>
+                <option value="retatrutide">Retatrutide</option>
+                <option value="cjc1295">CJC-1295 (No DAC)</option>
+                <option value="ipamorelin">Ipamorelin</option>
+                <option value="ghkcu">GHK-Cu</option>
+                <option value="tesamorelin">Tesamorelin</option>
+                <option value="pt141">PT-141</option>
+                <option value="motsc">MOTS-c</option>
+                <option value="ss31">SS-31</option>
               </select>
+              <span class="calc-category-tag" id="peptide-category">HEALING</span>
             </div>
-
-            <button class="calc-btn" onclick="calculateReconstitution()">
-              Calculate
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </button>
           </div>
 
-          <div class="calc-result" id="recon-result">
-            <div class="result-placeholder">
-              <div class="result-placeholder-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-              <p>Enter your values and hit calculate to see results</p>
+          <!-- Vial Size -->
+          <div class="calc-field">
+            <div class="calc-field-label">
+              <span>Vial size</span>
+              <span class="calc-field-hint" title="Amount of peptide powder in your vial">&#9432;</span>
             </div>
+            <div class="calc-field-row">
+              <input type="number" class="calc-input" id="vial-size" value="5" min="0.1" step="0.1">
+              <div class="calc-toggle-group">
+                <button class="calc-toggle active" data-unit="mg" data-target="vial-unit">mg</button>
+              </div>
+              <div class="calc-presets" id="vial-presets">
+                <button class="calc-preset active" data-value="5">5 mg</button>
+                <button class="calc-preset" data-value="10">10 mg</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Water -->
+          <div class="calc-field">
+            <div class="calc-field-label">
+              <span>Water</span>
+              <span class="calc-field-hint" title="Amount of bacteriostatic water to add">&#9432;</span>
+            </div>
+            <div class="calc-field-row">
+              <input type="number" class="calc-input" id="water-amount" value="2" min="0.1" step="0.1">
+              <div class="calc-toggle-group">
+                <button class="calc-toggle active">mL</button>
+              </div>
+              <div class="calc-presets" id="water-presets">
+                <button class="calc-preset" data-value="1">1 mL</button>
+                <button class="calc-preset active" data-value="2">2 mL</button>
+                <button class="calc-preset suggested" data-value="2">SUGGESTED</button>
+                <button class="calc-preset" data-value="3">3 mL</button>
+              </div>
+            </div>
+            <p class="calc-field-note" id="water-note">Most people add 2 mL for a concentration of 2.5 mg/mL. On a 0.5 mL syringe, 250 mcg comes to 10 units.</p>
+          </div>
+
+          <!-- Dose -->
+          <div class="calc-field">
+            <div class="calc-field-label">
+              <span>Dose</span>
+              <span class="calc-field-hint" title="Amount of peptide per injection">&#9432;</span>
+            </div>
+            <div class="calc-field-row">
+              <input type="number" class="calc-input" id="dose-amount" value="250" min="1" step="1">
+              <div class="calc-toggle-group">
+                <button class="calc-toggle active" data-unit="mcg" data-target="dose-unit">mcg</button>
+                <button class="calc-toggle" data-unit="mg" data-target="dose-unit">mg</button>
+              </div>
+              <div class="calc-presets" id="dose-presets">
+                <button class="calc-preset active" data-value="250">250 mcg</button>
+                <button class="calc-preset" data-value="500">500 mcg</button>
+              </div>
+            </div>
+            <p class="calc-field-note" id="dose-note">Usual dose 250 mcg to 500 mcg.<br>A typical dose is 250 mcg once daily for 8 weeks. Often dosed 1-2x daily.</p>
+          </div>
+
+          <!-- Syringe -->
+          <div class="calc-field">
+            <div class="calc-field-label">
+              <span>Syringe</span>
+              <span class="calc-field-hint" title="Size of your insulin syringe">&#9432;</span>
+            </div>
+            <div class="calc-field-row">
+              <div class="calc-presets calc-presets--syringe" id="syringe-presets">
+                <button class="calc-preset" data-value="0.3">0.3 mL <span class="preset-tag">Best</span></button>
+                <button class="calc-preset active" data-value="0.5">0.5 mL</button>
+                <button class="calc-preset" data-value="1">1 mL</button>
+              </div>
+            </div>
+            <p class="calc-field-note" id="syringe-note">This is the most common size for peptides. Read up to 50 units easily.</p>
+          </div>
+
+          <!-- Powder/Liquid toggle -->
+          <div class="calc-field calc-field--inline">
+            <div class="calc-powder-toggle">
+              <button class="calc-powder-btn active" data-form="powder">Powder</button>
+              <button class="calc-powder-btn" data-form="liquid">Liquid</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: RESULTS -->
+        <div class="calc-results">
+          <div class="calc-result-card">
+            <div class="result-top">
+              <span class="result-label">DRAW</span>
+              <span class="result-syringe-label">U-100 &middot; 0.5 ML</span>
+            </div>
+            <div class="result-draw">
+              <span class="result-draw-number" id="result-units">10</span>
+              <span class="result-draw-word">units</span>
+            </div>
+
+            <!-- Syringe Visual -->
+            <div class="syringe-visual">
+              <div class="syringe-bar">
+                <div class="syringe-fill" id="syringe-fill" style="width:20%"></div>
+                <div class="syringe-marks">
+                  <span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span><span>40</span><span>45</span><span>50</span>
+                </div>
+              </div>
+              <span class="syringe-units-label">UNITS</span>
+            </div>
+
+            <p class="result-equiv" id="result-equiv">= 0.10 mL &middot; 25.00 mcg per unit</p>
+
+            <!-- Stats Row -->
+            <div class="result-stats">
+              <div class="result-stat">
+                <span class="result-stat-label">DOSE</span>
+                <span class="result-stat-value" id="stat-dose">250 <small>mcg</small></span>
+              </div>
+              <div class="result-stat">
+                <span class="result-stat-label">ONE VIAL</span>
+                <span class="result-stat-value" id="stat-doses">20 <small>doses</small></span>
+              </div>
+              <div class="result-stat">
+                <span class="result-stat-label">VIAL LIFE</span>
+                <span class="result-stat-value" id="stat-vial-life">20 <small>days</small></span>
+              </div>
+            </div>
+
+            <p class="result-summary" id="result-summary">A vial with 5 mg in 2 mL of water gives you 2.50 mg/mL.</p>
+            <p class="result-detail" id="result-detail">With 2 mL of water in your 5 mg vial of BPC-157, you would draw 10 units for each injection of 250 mcg. On your 0.5 mL syringe, the mark for 10 units shows a volume of 0.10 mL. Each unit you draw contains 25.0 mcg of peptide.</p>
+          </div>
+
+          <!-- Shop CTA -->
+          <div class="calc-shop-cta">
+            <a href="https://avidpeptides.com/shop/" target="_blank" class="shop-btn">Shop Peptides</a>
           </div>
         </div>
+
       </div>
-
-      <!-- DOSING CALCULATOR -->
-      <div class="calc-panel" id="dosing-calc">
-        <div class="calc-grid">
-          <div class="calc-form">
-            <div class="calc-form-header">
-              <div class="calc-form-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-              </div>
-              <div>
-                <h2 class="calc-form-title">Dosing Calculator</h2>
-                <p class="calc-form-desc">After reconstitution, calculate how many units to draw on your syringe for a specific dose.</p>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Total Peptide in Vial</label>
-              <div class="input-row">
-                <input type="number" class="form-input" id="dose-total-peptide" value="5" min="0" step="0.1">
-                <select class="form-select" id="dose-total-unit">
-                  <option value="mg">mg</option>
-                  <option value="mcg">mcg</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Volume of Water Added</label>
-              <div class="input-row">
-                <input type="number" class="form-input" id="dose-water" value="2" min="0" step="0.1">
-                <span class="input-suffix">mL</span>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Desired Dose</label>
-              <div class="input-row">
-                <input type="number" class="form-input" id="dose-desired" value="250" min="0" step="1">
-                <select class="form-select" id="dose-desired-unit">
-                  <option value="mcg">mcg</option>
-                  <option value="mg">mg</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Syringe Size</label>
-              <select class="form-select form-select--full" id="dose-syringe">
-                <option value="100">1 mL (100 units)</option>
-                <option value="50">0.5 mL (50 units)</option>
-                <option value="30">0.3 mL (30 units)</option>
-              </select>
-            </div>
-
-            <button class="calc-btn" onclick="calculateDosing()">
-              Calculate
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </button>
-          </div>
-
-          <div class="calc-result" id="dose-result">
-            <div class="result-placeholder">
-              <div class="result-placeholder-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-              <p>Enter your values and hit calculate to see results</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- UNIT CONVERTER -->
-      <div class="calc-panel" id="converter">
-        <div class="calc-grid">
-          <div class="calc-form">
-            <div class="calc-form-header">
-              <div class="calc-form-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
-              </div>
-              <div>
-                <h2 class="calc-form-title">Unit Converter</h2>
-                <p class="calc-form-desc">Quickly convert between milligrams, micrograms, and other common peptide measurement units.</p>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Amount</label>
-              <div class="input-row">
-                <input type="number" class="form-input" id="conv-amount" value="1" min="0" step="any">
-                <select class="form-select" id="conv-from">
-                  <option value="mg">mg (milligrams)</option>
-                  <option value="mcg" selected>mcg (micrograms)</option>
-                  <option value="g">g (grams)</option>
-                  <option value="ml">mL (milliliters)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="converter-arrow">
-              <button class="swap-btn" onclick="swapUnits()" aria-label="Swap units">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 12l-4-4m4 4l4-4m6-4v12m0-12l4 4m-4-4l-4 4"/></svg>
-              </button>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Convert To</label>
-              <select class="form-select form-select--full" id="conv-to">
-                <option value="mg" selected>mg (milligrams)</option>
-                <option value="mcg">mcg (micrograms)</option>
-                <option value="g">g (grams)</option>
-                <option value="ml">mL (milliliters)</option>
-              </select>
-            </div>
-
-            <button class="calc-btn" onclick="convertUnits()">
-              Convert
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </button>
-          </div>
-
-          <div class="calc-result" id="conv-result">
-            <div class="result-placeholder">
-              <div class="result-placeholder-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-              <p>Enter your values and hit convert to see results</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <!-- QUICK REFERENCE -->
-  <section class="quick-ref">
+  <!-- HOW TO RECONSTITUTE -->
+  <section class="recon-guide">
     <div class="container">
-      <p class="section-label">Quick Reference</p>
-      <h2 class="section-title" style="font-size:28px; margin-bottom:32px;">Common Reconstitution Volumes</h2>
+      <p class="calc-disclaimer-note">The calculator only does the math. It gives no medical advice. Check each dose with a qualified professional before you inject. Always use a new sterile needle.</p>
 
-      <div class="ref-grid">
-        <div class="ref-card">
-          <h3 class="ref-card-title">BPC-157</h3>
-          <div class="ref-card-detail">
-            <span class="ref-label">Typical Vial</span>
-            <span class="ref-value">5 mg</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Common Water</span>
-            <span class="ref-value">2 mL</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Concentration</span>
-            <span class="ref-value">2,500 mcg/mL</span>
+      <h2 class="guide-title">How to Reconstitute Peptides</h2>
+      <p class="guide-subtitle">To reconstitute a peptide, dissolve the freeze-dried powder in bacteriostatic water.</p>
+
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Prepare your space.</strong> Wash your hands. On a clean, flat surface, set out alcohol swabs, a peptide vial, bacteriostatic water, a mixing syringe, and your insulin syringes.
           </div>
         </div>
-
-        <div class="ref-card">
-          <h3 class="ref-card-title">TB-500</h3>
-          <div class="ref-card-detail">
-            <span class="ref-label">Typical Vial</span>
-            <span class="ref-value">5 mg</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Common Water</span>
-            <span class="ref-value">1 mL</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Concentration</span>
-            <span class="ref-value">5,000 mcg/mL</span>
+        <div class="step">
+          <span class="step-num">4</span>
+          <div>
+            <strong>Let water trickle in.</strong> Insert the needle through the stopper on the peptide vial. Aim toward the glass so water flows slowly down the side. Spraying the powder causes foam, so avoid hitting it directly.
           </div>
         </div>
-
-        <div class="ref-card">
-          <h3 class="ref-card-title">Semaglutide</h3>
-          <div class="ref-card-detail">
-            <span class="ref-label">Typical Vial</span>
-            <span class="ref-value">5 mg</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Common Water</span>
-            <span class="ref-value">2.5 mL</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Concentration</span>
-            <span class="ref-value">2,000 mcg/mL</span>
+        <div class="step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Swab each stopper.</strong> Take off the caps. Use a fresh 70% alcohol swab to clean the rubber stoppers on the water bottle and peptide vial. Allow about 10 seconds for them to air-dry.
           </div>
         </div>
-
-        <div class="ref-card">
-          <h3 class="ref-card-title">CJC-1295</h3>
-          <div class="ref-card-detail">
-            <span class="ref-label">Typical Vial</span>
-            <span class="ref-value">2 mg</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Common Water</span>
-            <span class="ref-value">2 mL</span>
-          </div>
-          <div class="ref-card-detail">
-            <span class="ref-label">Concentration</span>
-            <span class="ref-value">1,000 mcg/mL</span>
+        <div class="step">
+          <span class="step-num">5</span>
+          <div>
+            <strong>Roll gently.</strong> Roll the vial between your palms until the liquid is completely clear. Never shake it, as shaking can damage the peptide.
           </div>
         </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Draw up water.</strong> Fill your mixing syringe with the water amount shown in the calculator, such as 2 mL for a 5 mg vial. Tap out any bubbles.
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">6</span>
+          <div>
+            <strong>Date and refrigerate.</strong> Mark the date on the vial and refrigerate it upright at 2 to 8 &deg;C. Use a new insulin syringe to draw each dose. Discard the vial on the date shown in the calculator.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATER REFERENCE CHART -->
+  <section class="water-chart">
+    <div class="container">
+      <h2 class="guide-title">How Much Bacteriostatic Water to Add</h2>
+      <p class="guide-subtitle">The amount of water sets the concentration and the volume of each dose.</p>
+
+      <div class="water-grid">
+        <div class="water-card">
+          <div class="water-card-name">BPC-157</div>
+          <div class="water-card-specs">5 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>10</span> units</div>
+          <div class="water-card-dose">per 250 mcg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">TB-500</div>
+          <div class="water-card-specs">10 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>50</span> units</div>
+          <div class="water-card-dose">per 2.5 mg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">Semaglutide</div>
+          <div class="water-card-specs">5 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>10</span> units</div>
+          <div class="water-card-dose">per 250 mcg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">Tirzepatide</div>
+          <div class="water-card-specs">5 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>100</span> units</div>
+          <div class="water-card-dose">per 2.5 mg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">Retatrutide</div>
+          <div class="water-card-specs">10 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>40</span> units</div>
+          <div class="water-card-dose">per 2 mg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">CJC-1295 (No DAC)</div>
+          <div class="water-card-specs">2 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>10</span> units</div>
+          <div class="water-card-dose">per 100 mcg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">Ipamorelin</div>
+          <div class="water-card-specs">5 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>8</span> units</div>
+          <div class="water-card-dose">per 200 mcg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">GHK-Cu</div>
+          <div class="water-card-specs">50 mg &middot; 5 mL</div>
+          <div class="water-card-units"><span>20</span> units</div>
+          <div class="water-card-dose">per 2 mg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">Tesamorelin</div>
+          <div class="water-card-specs">5 mg &middot; 2.5 mL</div>
+          <div class="water-card-units"><span>100</span> units</div>
+          <div class="water-card-dose">per 2 mg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">PT-141</div>
+          <div class="water-card-specs">10 mg &middot; 2 mL</div>
+          <div class="water-card-units"><span>35</span> units</div>
+          <div class="water-card-dose">per 1.75 mg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">MOTS-c</div>
+          <div class="water-card-specs">10 mg &middot; 1 mL</div>
+          <div class="water-card-units"><span>50</span> units</div>
+          <div class="water-card-dose">per 5 mg</div>
+        </div>
+        <div class="water-card">
+          <div class="water-card-name">SS-31</div>
+          <div class="water-card-specs">50 mg &middot; 1 mL</div>
+          <div class="water-card-units"><span>80</span> units</div>
+          <div class="water-card-dose">per 40 mg</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYRINGE CONVERSION CHART -->
+  <section class="conversion-section">
+    <div class="container">
+      <h2 class="guide-title">Syringe Unit Conversion Chart</h2>
+      <p class="guide-subtitle">One unit on a U-100 insulin syringe is 0.01 mL and 100 units equal 1 mL.</p>
+
+      <!-- 3-step visual -->
+      <div class="conversion-steps">
+        <div class="conv-step">
+          <span class="conv-step-num">1</span>
+          <span class="conv-step-label">PER ML</span>
+          <div class="conv-step-math">5 mg &divide; 2 mL</div>
+          <div class="conv-step-result">= 2.5 mg/mL</div>
+        </div>
+        <div class="conv-arrow">&rarr;</div>
+        <div class="conv-step">
+          <span class="conv-step-num">2</span>
+          <span class="conv-step-label">DRAW</span>
+          <div class="conv-step-math">0.25 mg &divide; 2.5 mg/mL</div>
+          <div class="conv-step-result">= 0.1 mL</div>
+        </div>
+        <div class="conv-arrow">&rarr;</div>
+        <div class="conv-step conv-step--highlight">
+          <span class="conv-step-num">3</span>
+          <span class="conv-step-label">MARK</span>
+          <div class="conv-step-math">0.1 mL &times; 100</div>
+          <div class="conv-step-result">= 10 units</div>
+        </div>
+      </div>
+
+      <!-- Dose table -->
+      <div class="conversion-layout">
+        <div class="dose-table-wrap">
+          <table class="dose-table">
+            <thead>
+              <tr>
+                <th>DOSE</th>
+                <th>FOR 2.5 MG/ML</th>
+                <th>FOR 5 MG/ML</th>
+                <th>FOR 10 MG/ML</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>100 mcg</td><td>4 units</td><td>2 units</td><td>1 unit</td></tr>
+              <tr><td>250 mcg</td><td>10 units</td><td>5 units</td><td>2.5 units</td></tr>
+              <tr><td>500 mcg</td><td>20 units</td><td>10 units</td><td>5 units</td></tr>
+              <tr><td>1 mg</td><td>40 units</td><td>20 units</td><td>10 units</td></tr>
+              <tr><td>2 mg</td><td>80 units</td><td>40 units</td><td>20 units</td></tr>
+              <tr><td>2.5 mg</td><td>100 units</td><td>50 units</td><td>25 units</td></tr>
+              <tr><td>5 mg</td><td class="above-limit">Above 100 units</td><td>100 units</td><td>50 units</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Syringe diagram -->
+        <div class="syringe-diagram">
+          <h4 class="diagram-title">Reading the dose on a U-100 insulin syringe</h4>
+          <p class="diagram-subtitle">100 units = 1 mL, so each unit is 0.01 mL</p>
+          <div class="diagram-visual">
+            <svg viewBox="0 0 320 140" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- syringe body -->
+              <rect x="20" y="55" width="250" height="30" rx="3" fill="#1a1a1a" stroke="#333"/>
+              <rect x="24" y="59" width="242" height="22" rx="1" fill="#111"/>
+              <!-- fill -->
+              <rect x="24" y="59" width="48" height="22" fill="var(--gold)" opacity="0.35"/>
+              <!-- marks -->
+              <line x1="24" y1="85" x2="24" y2="92" stroke="#555"/>
+              <line x1="72" y1="85" x2="72" y2="92" stroke="#555"/>
+              <line x1="121" y1="85" x2="121" y2="92" stroke="#555"/>
+              <line x1="169" y1="85" x2="169" y2="92" stroke="#555"/>
+              <line x1="217" y1="85" x2="217" y2="92" stroke="#555"/>
+              <line x1="266" y1="85" x2="266" y2="92" stroke="#555"/>
+              <text x="24" y="104" fill="#666" font-size="9">100</text>
+              <text x="68" y="104" fill="#666" font-size="9">80</text>
+              <text x="117" y="104" fill="#666" font-size="9">60</text>
+              <text x="165" y="104" fill="#666" font-size="9">40</text>
+              <text x="213" y="104" fill="#666" font-size="9">20</text>
+              <text x="262" y="104" fill="#666" font-size="9">0</text>
+              <!-- needle -->
+              <rect x="270" y="65" width="30" height="10" rx="2" fill="#888"/>
+              <polygon points="300,70 320,70 310,67" fill="#999"/>
+              <!-- callout -->
+              <line x1="72" y1="55" x2="130" y2="20" stroke="var(--gold)" stroke-width="1"/>
+              <text x="132" y="18" fill="var(--gold)" font-size="10" font-weight="600">Draw to 10 units</text>
+              <text x="132" y="30" fill="#888" font-size="8">= 0.10 mL = 250 mcg</text>
+            </svg>
+          </div>
+          <p class="diagram-example">Example: 5 mg vial + 2 mL bacteriostatic water = 2.5 mg/mL<br>250 mcg &divide; 2.5 mg/mL = 0.10 mL &rarr; 10 units on a U-100 syringe</p>
+        </div>
+      </div>
+
+      <p class="table-footnote">A 1 mL insulin syringe holds up to 100 units. Split larger doses or use less water for a stronger mix.</p>
+    </div>
+  </section>
+
+  <!-- WHICH SYRINGE -->
+  <section class="syringe-section">
+    <div class="container">
+      <h2 class="guide-title">Which insulin syringe to use</h2>
+
+      <div class="syringe-options">
+        <div class="syringe-card">
+          <div class="syringe-card-top">
+            <span class="syringe-card-size">0.3 mL</span>
+            <span class="syringe-card-info">30 units &middot; 31G</span>
+          </div>
+          <p class="syringe-card-desc">Widest gaps between marks. Best below about 10 units.</p>
+        </div>
+        <div class="syringe-card">
+          <div class="syringe-card-top">
+            <span class="syringe-card-size">0.5 mL</span>
+            <span class="syringe-card-info">50 units &middot; 30G</span>
+          </div>
+          <p class="syringe-card-desc">This is the most common size for peptides. Read up to 50 units easily.</p>
+        </div>
+        <div class="syringe-card">
+          <div class="syringe-card-top">
+            <span class="syringe-card-size">1 mL</span>
+            <span class="syringe-card-info">100 units &middot; 29G</span>
+          </div>
+          <p class="syringe-card-desc">Use this standard insulin syringe for draws over 50 units.</p>
+        </div>
+      </div>
+
+      <p class="table-footnote">Use a 1 mL or 3 mL syringe to draw water for mixing. Save the insulin syringe for your dose.</p>
+    </div>
+  </section>
+
+  <!-- MORE CALCULATORS -->
+  <section class="more-calcs">
+    <div class="container">
+      <h2 class="guide-title">More peptide calculators</h2>
+
+      <div class="more-calc-grid">
+        <a href="#" class="more-calc-card" onclick="loadPeptide('cjc1295');return false;">
+          <span class="mc-icon">&#9997;</span>
+          <div>
+            <strong>CJC-1295 / Ipamorelin calculator</strong>
+            <span>Units for both in one syringe or two</span>
+          </div>
+          <span class="mc-arrow">&rsaquo;</span>
+        </a>
+        <a href="#" class="more-calc-card" onclick="loadPeptide('pt141');return false;">
+          <span class="mc-icon">&#9997;</span>
+          <div>
+            <strong>PT-141 dosage calculator</strong>
+            <span>Doses per vial and units for 0.5 to 1.75 mg</span>
+          </div>
+          <span class="mc-arrow">&rsaquo;</span>
+        </a>
+        <a href="#" class="more-calc-card" onclick="loadPeptide('tb500');return false;">
+          <span class="mc-icon">&#9997;</span>
+          <div>
+            <strong>TB-500 dosage calculator</strong>
+            <span>Vials per cycle and units for 2 to 2.5 mg</span>
+          </div>
+          <span class="mc-arrow">&rsaquo;</span>
+        </a>
+        <a href="#" class="more-calc-card" onclick="loadPeptide('semaglutide');return false;">
+          <span class="mc-icon">&#9997;</span>
+          <div>
+            <strong>Semaglutide reconstitution calculator</strong>
+            <span>Water volume and units at each weekly dose</span>
+          </div>
+          <span class="mc-arrow">&rsaquo;</span>
+        </a>
+        <a href="#" class="more-calc-card" onclick="loadPeptide('ipamorelin');return false;">
+          <span class="mc-icon">&#9997;</span>
+          <div>
+            <strong>Ipamorelin dosage calculator</strong>
+            <span>Units per injection for 200 to 300 mcg</span>
+          </div>
+          <span class="mc-arrow">&rsaquo;</span>
+        </a>
+        <a href="#" class="more-calc-card" onclick="loadPeptide('ghkcu');return false;">
+          <span class="mc-icon">&#9997;</span>
+          <div>
+            <strong>GHK-Cu reconstitution calculator</strong>
+            <span>Water volume for 50 mg vials</span>
+          </div>
+          <span class="mc-arrow">&rsaquo;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="calc-faq">
+    <div class="container">
+      <h2 class="guide-title">Peptide Calculator FAQ</h2>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How much bacteriostatic water should I use for a peptide vial?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>The amount depends on your vial size and desired dose. For most 5 mg peptides, 2 mL of bacteriostatic water is standard. This gives a concentration of 2.5 mg/mL, making it easy to measure accurate doses. The calculator above shows the exact amount for your specific peptide and dose.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How does a peptide reconstitution calculator work?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>It divides the peptide amount by the water volume to get the concentration (mg/mL), then divides your desired dose by that concentration to get the injection volume in mL. Multiplying by 100 converts mL to units on a U-100 insulin syringe.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How can I convert mcg to units on an insulin syringe?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>First find the concentration: divide the total peptide in the vial by the water you added (e.g. 5 mg / 2 mL = 2.5 mg/mL). Then divide your dose by the concentration to get the volume in mL, and multiply by 100 to get units. For example, 250 mcg at 2.5 mg/mL = 0.10 mL = 10 units.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>How long will a reconstituted peptide last?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Most reconstituted peptides remain stable for 28 to 30 days when stored at 2 to 8 &deg;C (standard refrigerator temperature). Some peptides like BPC-157 may remain potent slightly longer, but it is best practice to discard after 28 days. Never freeze a reconstituted peptide.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Does this calculator work for semaglutide, tirzepatide or retatrutide?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Select the peptide from the dropdown and the calculator will auto-fill the common vial size, water volume, and dose. The math is the same for all peptides: concentration equals peptide divided by water, and units equal dose divided by concentration times 100.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Should I add water to a pre-mixed or compounded vial?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>No. If your vial already contains a liquid solution, do not add bacteriostatic water. Pre-mixed or compounded vials are already at their intended concentration. Use the dosing section of the calculator by entering the total peptide content and the existing volume to find units to draw.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Will my dose change if I add more water?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>The dose in mcg stays the same, but the volume you draw changes. More water means a lower concentration, so you need to draw more units for the same mcg dose. The total amount of peptide in the vial does not change regardless of how much water you add.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Can I use this as both a dosage and reconstitution calculator?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Enter your vial size and water amount to see the reconstitution details, and enter your dose to see exactly how many units to draw. The calculator handles both steps in one place, showing you the full picture from mixing to injection.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-disclaimer">
+        <p>The calculator only does the math. It gives no medical advice. Check each dose with a qualified professional before you inject. Always use a new sterile needle. If you see a number that looks wrong, <a href="mailto:contact@peptidepidia.com">tell us</a>.</p>
       </div>
     </div>
   </section>
@@ -329,30 +656,31 @@
           <p class="footer-desc">Research-driven peptide guides, dosing references, and evidence summaries for informed exploration of peptide science.</p>
         </div>
         <div>
-          <h4 class="footer-col-title">01 · Explore</h4>
+          <h4 class="footer-col-title">01 &middot; Explore</h4>
           <div class="footer-links">
             <a href="/" class="footer-link">Peptide Guides</a>
+            <a href="/peptides.html" class="footer-link">Peptide Database</a>
             <a href="/calculators.html" class="footer-link">Calculators</a>
-            <a href="/#dosing" class="footer-link">Dosing Charts</a>
           </div>
         </div>
         <div>
-          <h4 class="footer-col-title">02 · GLP-1</h4>
+          <h4 class="footer-col-title">02 &middot; GLP-1</h4>
           <div class="footer-links">
             <a href="#" class="footer-link">GLP-1 Overview</a>
             <a href="#" class="footer-link">GLP-1 Programs</a>
           </div>
         </div>
         <div>
-          <h4 class="footer-col-title">03 · Company</h4>
+          <h4 class="footer-col-title">03 &middot; Company</h4>
           <div class="footer-links">
             <a href="#" class="footer-link">About</a>
             <a href="#" class="footer-link">Contact</a>
+            <a href="https://avidpeptides.com/shop/" class="footer-link" target="_blank">Shop Peptides</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span class="footer-copy">&copy; 2024 Peptidepidia</span>
+        <span class="footer-copy">&copy; 2025 Peptidepidia</span>
         <div class="footer-legal">
           <a href="#">Disclaimer</a>
           <a href="#">Privacy Policy</a>
