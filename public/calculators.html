@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peptide Calculators — Peptidepidia</title>
+  <meta name="description" content="Free peptide reconstitution calculator, dosing calculator, and unit converter. Calculate exactly how much bacteriostatic water to use and how many units to draw.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calculators.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9a84c'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='900' fill='%230a0a0a'>Pp</text></svg>">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">Pp</div>
+        Peptidepidia
+      </a>
+      <nav class="nav">
+        <a href="/" class="nav-link"><span class="nav-num">01</span> Peptide Guides</a>
+        <a href="/#categories" class="nav-link"><span class="nav-num">02</span> GLP-1 Directory</a>
+        <a href="/calculators.html" class="nav-link" style="color:var(--gold)"><span class="nav-num">03</span> Calculators</a>
+        <a href="/#dosing" class="nav-link"><span class="nav-num">04</span> Dosing Reference</a>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="calc-hero">
+    <div class="container">
+      <p class="section-label">Free Research Tools</p>
+      <h1 class="section-title">Peptide Calculators</h1>
+      <p class="section-subtitle">Reconstitution volumes, syringe dosing, and unit conversions — calculated instantly with no guesswork.</p>
+
+      <div class="calc-tabs">
+        <button class="calc-tab active" data-tab="reconstitution">Reconstitution</button>
+        <button class="calc-tab" data-tab="dosing">Dosing</button>
+        <button class="calc-tab" data-tab="converter">Unit Converter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATORS -->
+  <section class="calc-section">
+    <div class="container">
+
+      <!-- RECONSTITUTION CALCULATOR -->
+      <div class="calc-panel active" id="reconstitution">
+        <div class="calc-grid">
+          <div class="calc-form">
+            <div class="calc-form-header">
+              <div class="calc-form-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3v2m6-2v2M9 5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H9zm0 7h6m-6 3h4"/></svg>
+              </div>
+              <div>
+                <h2 class="calc-form-title">Reconstitution Calculator</h2>
+                <p class="calc-form-desc">Determine how much bacteriostatic water to add to your peptide vial for a specific concentration per tick mark.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Peptide Amount in Vial</label>
+              <div class="input-row">
+                <input type="number" class="form-input" id="recon-peptide-amount" value="5" min="0" step="0.1">
+                <select class="form-select" id="recon-peptide-unit">
+                  <option value="mg">mg</option>
+                  <option value="mcg">mcg</option>
+                  <option value="iu">IU</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Desired Dose Per Tick (10 units on insulin syringe)</label>
+              <div class="input-row">
+                <input type="number" class="form-input" id="recon-dose-per-tick" value="250" min="0" step="1">
+                <select class="form-select" id="recon-dose-unit">
+                  <option value="mcg">mcg</option>
+                  <option value="mg">mg</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Syringe Size</label>
+              <select class="form-select form-select--full" id="recon-syringe">
+                <option value="100">1 mL (100 units) — Standard Insulin Syringe</option>
+                <option value="50">0.5 mL (50 units)</option>
+                <option value="30">0.3 mL (30 units)</option>
+              </select>
+            </div>
+
+            <button class="calc-btn" onclick="calculateReconstitution()">
+              Calculate
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <div class="calc-result" id="recon-result">
+            <div class="result-placeholder">
+              <div class="result-placeholder-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <p>Enter your values and hit calculate to see results</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOSING CALCULATOR -->
+      <div class="calc-panel" id="dosing-calc">
+        <div class="calc-grid">
+          <div class="calc-form">
+            <div class="calc-form-header">
+              <div class="calc-form-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+              <div>
+                <h2 class="calc-form-title">Dosing Calculator</h2>
+                <p class="calc-form-desc">After reconstitution, calculate how many units to draw on your syringe for a specific dose.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Total Peptide in Vial</label>
+              <div class="input-row">
+                <input type="number" class="form-input" id="dose-total-peptide" value="5" min="0" step="0.1">
+                <select class="form-select" id="dose-total-unit">
+                  <option value="mg">mg</option>
+                  <option value="mcg">mcg</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Volume of Water Added</label>
+              <div class="input-row">
+                <input type="number" class="form-input" id="dose-water" value="2" min="0" step="0.1">
+                <span class="input-suffix">mL</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Desired Dose</label>
+              <div class="input-row">
+                <input type="number" class="form-input" id="dose-desired" value="250" min="0" step="1">
+                <select class="form-select" id="dose-desired-unit">
+                  <option value="mcg">mcg</option>
+                  <option value="mg">mg</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Syringe Size</label>
+              <select class="form-select form-select--full" id="dose-syringe">
+                <option value="100">1 mL (100 units)</option>
+                <option value="50">0.5 mL (50 units)</option>
+                <option value="30">0.3 mL (30 units)</option>
+              </select>
+            </div>
+
+            <button class="calc-btn" onclick="calculateDosing()">
+              Calculate
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <div class="calc-result" id="dose-result">
+            <div class="result-placeholder">
+              <div class="result-placeholder-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <p>Enter your values and hit calculate to see results</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNIT CONVERTER -->
+      <div class="calc-panel" id="converter">
+        <div class="calc-grid">
+          <div class="calc-form">
+            <div class="calc-form-header">
+              <div class="calc-form-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
+              </div>
+              <div>
+                <h2 class="calc-form-title">Unit Converter</h2>
+                <p class="calc-form-desc">Quickly convert between milligrams, micrograms, and other common peptide measurement units.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Amount</label>
+              <div class="input-row">
+                <input type="number" class="form-input" id="conv-amount" value="1" min="0" step="any">
+                <select class="form-select" id="conv-from">
+                  <option value="mg">mg (milligrams)</option>
+                  <option value="mcg" selected>mcg (micrograms)</option>
+                  <option value="g">g (grams)</option>
+                  <option value="ml">mL (milliliters)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="converter-arrow">
+              <button class="swap-btn" onclick="swapUnits()" aria-label="Swap units">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 12l-4-4m4 4l4-4m6-4v12m0-12l4 4m-4-4l-4 4"/></svg>
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Convert To</label>
+              <select class="form-select form-select--full" id="conv-to">
+                <option value="mg" selected>mg (milligrams)</option>
+                <option value="mcg">mcg (micrograms)</option>
+                <option value="g">g (grams)</option>
+                <option value="ml">mL (milliliters)</option>
+              </select>
+            </div>
+
+            <button class="calc-btn" onclick="convertUnits()">
+              Convert
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+
+          <div class="calc-result" id="conv-result">
+            <div class="result-placeholder">
+              <div class="result-placeholder-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <p>Enter your values and hit convert to see results</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUICK REFERENCE -->
+  <section class="quick-ref">
+    <div class="container">
+      <p class="section-label">Quick Reference</p>
+      <h2 class="section-title" style="font-size:28px; margin-bottom:32px;">Common Reconstitution Volumes</h2>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3 class="ref-card-title">BPC-157</h3>
+          <div class="ref-card-detail">
+            <span class="ref-label">Typical Vial</span>
+            <span class="ref-value">5 mg</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Common Water</span>
+            <span class="ref-value">2 mL</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Concentration</span>
+            <span class="ref-value">2,500 mcg/mL</span>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <h3 class="ref-card-title">TB-500</h3>
+          <div class="ref-card-detail">
+            <span class="ref-label">Typical Vial</span>
+            <span class="ref-value">5 mg</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Common Water</span>
+            <span class="ref-value">1 mL</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Concentration</span>
+            <span class="ref-value">5,000 mcg/mL</span>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <h3 class="ref-card-title">Semaglutide</h3>
+          <div class="ref-card-detail">
+            <span class="ref-label">Typical Vial</span>
+            <span class="ref-value">5 mg</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Common Water</span>
+            <span class="ref-value">2.5 mL</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Concentration</span>
+            <span class="ref-value">2,000 mcg/mL</span>
+          </div>
+        </div>
+
+        <div class="ref-card">
+          <h3 class="ref-card-title">CJC-1295</h3>
+          <div class="ref-card-detail">
+            <span class="ref-label">Typical Vial</span>
+            <span class="ref-value">2 mg</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Common Water</span>
+            <span class="ref-value">2 mL</span>
+          </div>
+          <div class="ref-card-detail">
+            <span class="ref-label">Concentration</span>
+            <span class="ref-value">1,000 mcg/mL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="logo"><div class="logo-icon">Pp</div> Peptidepidia</a>
+          <p class="footer-desc">Research-driven peptide guides, dosing references, and evidence summaries for informed exploration of peptide science.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">01 · Explore</h4>
+          <div class="footer-links">
+            <a href="/" class="footer-link">Peptide Guides</a>
+            <a href="/calculators.html" class="footer-link">Calculators</a>
+            <a href="/#dosing" class="footer-link">Dosing Charts</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-col-title">02 · GLP-1</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">GLP-1 Overview</a>
+            <a href="#" class="footer-link">GLP-1 Programs</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-col-title">03 · Company</h4>
+          <div class="footer-links">
+            <a href="#" class="footer-link">About</a>
+            <a href="#" class="footer-link">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2024 Peptidepidia</span>
+        <div class="footer-legal">
+          <a href="#">Disclaimer</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/calculators.js"></script>
+</body>
+</html>
