@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peptide Database — Peptidepidia</title>
-  <meta name="description" content="Browse 50+ peptide profiles with dosing references, mechanism breakdowns, and research summaries. Filter by category to find exactly what you need.">
+  <title>Peptide Guide & Database — Peptidepidia</title>
+  <meta name="description" content="Browse 55+ peptide profiles with dosing references, molecular data, and research summaries. Filter by category to find exactly what you need.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- HEADER -->
   <header class="header">
     <div class="container header-inner">
       <a href="/" class="logo">
@@ -34,737 +33,800 @@
   </header>
 
   <!-- HERO -->
-  <section class="pep-hero">
+  <section class="pdb-hero">
     <div class="container">
-      <p class="section-label">Research Database</p>
-      <h1 class="pep-hero-title">Peptide Directory</h1>
-      <p class="pep-hero-desc">Browse our comprehensive database of research peptides. Each profile includes mechanism of action, typical research protocols, and evidence summaries.</p>
-
-      <div class="pep-search-bar">
-        <svg class="pep-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="pepSearch" class="pep-search-input" placeholder="Search peptides by name...">
-        <span class="pep-search-count" id="pepCount">55 peptides</span>
+      <div class="pdb-hero-grid">
+        <div class="pdb-hero-left">
+          <p class="section-label">Peptide Database</p>
+          <h1 class="pdb-hero-title">Peptide Guide<br>& Database</h1>
+          <p class="pdb-hero-desc">Explore our complete collection of peptide guides. Benefits, dosing, mechanisms, and what to expect.</p>
+          <div class="pdb-search-bar">
+            <svg class="pdb-search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="pepSearch" class="pdb-search-input" placeholder="Search peptides by name, category, or goal...">
+          </div>
+        </div>
+        <div class="pdb-supplier-card">
+          <div class="pdb-supplier-badges">
+            <span class="pdb-badge-gold">Recommended</span>
+            <span class="pdb-badge-muted">Verified Supplier</span>
+          </div>
+          <h3 class="pdb-supplier-title">Premium Peptides</h3>
+          <p class="pdb-supplier-desc">99%+ purity, third-party tested. COA included with every order.</p>
+          <div class="pdb-supplier-features">
+            <span>&#10003; Tested</span>
+            <span>&#9711; COA</span>
+            <span>&#9734; Same-Day Ship</span>
+          </div>
+          <a href="https://avidpeptides.com/shop/" target="_blank" rel="noopener" class="pdb-shop-btn">
+            Shop Peptides
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg>
+          </a>
+        </div>
       </div>
+    </div>
+  </section>
 
-      <div class="pep-filters" id="pepFilters">
-        <button class="pep-filter active" data-filter="all">All</button>
-        <button class="pep-filter" data-filter="weight-loss">Weight Loss</button>
-        <button class="pep-filter" data-filter="growth">Growth & Muscle</button>
-        <button class="pep-filter" data-filter="recovery">Recovery</button>
-        <button class="pep-filter" data-filter="longevity">Longevity</button>
-        <button class="pep-filter" data-filter="cognitive">Cognitive</button>
-        <button class="pep-filter" data-filter="immune">Immune</button>
-        <button class="pep-filter" data-filter="skin">Skin & Hair</button>
-        <button class="pep-filter" data-filter="sexual">Sexual Health</button>
-        <button class="pep-filter" data-filter="sleep">Sleep</button>
+  <!-- FILTERS -->
+  <section class="pdb-filters-section">
+    <div class="container">
+      <div class="pdb-filter-row">
+        <span class="pdb-filter-label">Filter:</span>
+        <div class="pdb-filters" id="pepFilters">
+          <button class="pdb-filter active" data-filter="all">All</button>
+          <button class="pdb-filter" data-filter="weight-loss">Weight Loss <span class="pdb-filter-count">10</span></button>
+          <button class="pdb-filter" data-filter="growth">Growth Hormone <span class="pdb-filter-count">12</span></button>
+          <button class="pdb-filter" data-filter="recovery">Healing & Recovery <span class="pdb-filter-count">7</span></button>
+          <button class="pdb-filter" data-filter="longevity">Anti-Aging <span class="pdb-filter-count">7</span></button>
+          <button class="pdb-filter" data-filter="cognitive">Brain & Cognitive <span class="pdb-filter-count">4</span></button>
+          <button class="pdb-filter" data-filter="skin">Skin & Cosmetic <span class="pdb-filter-count">4</span></button>
+          <button class="pdb-filter" data-filter="immune">Immune & Health <span class="pdb-filter-count">5</span></button>
+          <button class="pdb-filter" data-filter="hormonal">Hormonal <span class="pdb-filter-count">3</span></button>
+          <button class="pdb-filter" data-filter="sleep">Sleep <span class="pdb-filter-count">1</span></button>
+        </div>
+      </div>
+      <div class="pdb-results-bar">
+        <span id="pepCount">Showing <strong>53</strong> peptides</span>
+        <span class="pdb-available"><strong>35</strong> available to buy</span>
       </div>
     </div>
   </section>
 
   <!-- PEPTIDE GRID -->
-  <section class="pep-database">
+  <section class="pdb-database">
     <div class="container">
-      <div class="pep-grid" id="pepGrid">
+      <div class="pdb-grid" id="pepGrid">
 
-        <!-- Weight Loss / Metabolic -->
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Semaglutide">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Semaglutide" loading="lazy">
+        <!-- WEIGHT LOSS -->
+        <div class="pdb-card" data-category="weight-loss" data-name="5-Amino-1MQ" data-available="true">
+          <div class="pdb-card-top">
+            <div class="pdb-card-meta">
+              <span class="pdb-cat-dot"></span>
+              <span class="pdb-cat-label">Weight Loss</span>
+            </div>
+            <span class="pdb-avail-badge">Available</span>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Semaglutide</h3>
-            <p class="pep-card-desc">GLP-1 receptor agonist studied for appetite regulation and metabolic outcomes. FDA-approved for weight management and type 2 diabetes.</p>
-            <span class="pep-card-route">Subcutaneous · Oral</span>
+          <div class="pdb-card-header">
+            <div>
+              <h3 class="pdb-card-name">5-Amino-1MQ</h3>
+              <a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a>
+            </div>
+            <img src="images/bottle-dark.webp" alt="5-Amino-1MQ" class="pdb-card-bottle">
           </div>
-        </a>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>173.21 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~8-12 hours (estimated)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Powder or capsule</span></div>
+          </div>
+          <p class="pdb-card-desc">A small molecule NNMT inhibitor that promotes fat cell metabolism and may support weight loss without affecting the central nervous system.</p>
+          <div class="pdb-card-actions">
+            <a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a>
+          </div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Tirzepatide">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Tirzepatide" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="AOD-9604" data-available="true">
+          <div class="pdb-card-top">
+            <div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div>
+            <span class="pdb-avail-badge">Available</span>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Tirzepatide</h3>
-            <p class="pep-card-desc">Dual GIP/GLP-1 receptor agonist showing significant weight reduction in clinical trials. Targets two incretin pathways simultaneously.</p>
-            <span class="pep-card-route">Subcutaneous</span>
+          <div class="pdb-card-header">
+            <div><h3 class="pdb-card-name">AOD-9604</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div>
+            <img src="images/bottle-clear.webp" alt="AOD-9604" class="pdb-card-bottle">
           </div>
-        </a>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>1,817.12 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~5-7 minutes (plasma)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
+          </div>
+          <p class="pdb-card-desc">A modified fragment of human growth hormone designed to stimulate fat metabolism without the growth-promoting effects of full HGH.</p>
+          <div class="pdb-card-actions">
+            <a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a>
+          </div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Retatrutide">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Retatrutide" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Semaglutide" data-available="true">
+          <div class="pdb-card-top">
+            <div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div>
+            <span class="pdb-avail-badge">Available</span>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Retatrutide</h3>
-            <p class="pep-card-desc">Triple agonist targeting GLP-1, GIP, and glucagon receptors. Phase 2 trials reported substantial body weight reduction over 48 weeks.</p>
-            <span class="pep-card-route">Subcutaneous</span>
+          <div class="pdb-card-header">
+            <div><h3 class="pdb-card-name">Semaglutide</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div>
+            <img src="images/bottle-dark.webp" alt="Semaglutide" class="pdb-card-bottle">
           </div>
-        </a>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,113.58 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~7 days</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
+          </div>
+          <p class="pdb-card-desc">GLP-1 receptor agonist FDA-approved for weight management and type 2 diabetes. Weekly dosing with strong clinical evidence for appetite regulation.</p>
+          <div class="pdb-card-actions">
+            <a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a>
+          </div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="AOD-9604">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="AOD-9604" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Tirzepatide" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Tirzepatide</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="Tirzepatide" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,813.45 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~5 days</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">AOD-9604</h3>
-            <p class="pep-card-desc">Modified fragment of human growth hormone (amino acids 177-191) researched for fat metabolism without affecting blood sugar or tissue growth.</p>
-            <span class="pep-card-route">Subcutaneous · Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Dual GIP/GLP-1 receptor agonist showing significant weight reduction in clinical trials. Targets two incretin pathways simultaneously.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Cagrilintide">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Cagrilintide" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Retatrutide">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Retatrutide</h3></div><img src="images/bottle-dark.webp" alt="Retatrutide" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,632.18 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~6 days</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Cagrilintide</h3>
-            <p class="pep-card-desc">Long-acting amylin analogue that promotes satiety signaling. Under investigation in combination with semaglutide for enhanced weight outcomes.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Triple agonist targeting GLP-1, GIP, and glucagon receptors. Phase 2 trials reported substantial body weight reduction over 48 weeks.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="5-Amino-1MQ">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="5-Amino-1MQ" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Cagrilintide">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Cagrilintide</h3></div><img src="images/bottle-clear.webp" alt="Cagrilintide" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>3,948.60 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~7 days</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Solution for injection</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">5-Amino-1MQ</h3>
-            <p class="pep-card-desc">Small-molecule NNMT inhibitor studied for its potential to increase cellular energy expenditure and reduce fat cell size in preclinical models.</p>
-            <span class="pep-card-route">Oral · Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Long-acting amylin analogue that promotes satiety signaling. Under investigation in combination with semaglutide for enhanced weight outcomes.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Zepbound">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Zepbound" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Liraglutide" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Liraglutide</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="Liraglutide" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>3,751.20 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~13 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Solution for injection</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Zepbound</h3>
-            <p class="pep-card-desc">Brand name for tirzepatide approved specifically for chronic weight management. Dual-action incretin mimetic with strong clinical evidence.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">First-generation GLP-1 receptor agonist approved for weight management. Daily dosing with well-established safety and efficacy data.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Liraglutide">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Liraglutide" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Survodutide">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Survodutide</h3></div><img src="images/bottle-clear.webp" alt="Survodutide" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,284.70 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~5-7 days</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Liraglutide</h3>
-            <p class="pep-card-desc">First-generation GLP-1 receptor agonist approved for weight management. Daily dosing with well-established safety and efficacy data.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Dual GLP-1/glucagon receptor agonist in late-stage trials for obesity and metabolic liver disease. Targets hepatic fat alongside weight reduction.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Survodutide">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Survodutide" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Orforglipron">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Orforglipron</h3></div><img src="images/bottle-dark.webp" alt="Orforglipron" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>527.60 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~24-36 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Oral capsule</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Survodutide</h3>
-            <p class="pep-card-desc">Dual GLP-1/glucagon receptor agonist in late-stage trials for obesity and metabolic liver disease. Targets hepatic fat alongside weight reduction.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Non-peptide oral GLP-1 receptor agonist in Phase 3 trials. Could offer the first daily pill alternative to injectable GLP-1 therapies for weight loss.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <!-- Growth & Muscle -->
-        <a href="#" class="pep-card" data-category="growth" data-name="CJC-1295">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="CJC-1295" loading="lazy">
+        <div class="pdb-card" data-category="weight-loss" data-name="Pemvidutide">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Weight Loss</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Pemvidutide</h3></div><img src="images/bottle-clear.webp" alt="Pemvidutide" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,100.52 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~6-7 days</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">CJC-1295</h3>
-            <p class="pep-card-desc">Growth hormone-releasing hormone analogue with extended half-life via DAC conjugation. Promotes sustained GH elevation over several days.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Dual GLP-1/glucagon receptor agonist in clinical development for obesity and MASH. Weekly dosing with promising Phase 2 liver fat reduction data.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="Ipamorelin">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Ipamorelin" loading="lazy">
+        <!-- GROWTH HORMONE -->
+        <div class="pdb-card" data-category="growth" data-name="CJC-1295" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">CJC-1295</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="CJC-1295" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>3,367.97 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~6-8 days (with DAC)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">Ipamorelin</h3>
-            <p class="pep-card-desc">Selective growth hormone secretagogue that stimulates GH release without significantly affecting cortisol or prolactin levels.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Growth hormone-releasing hormone analogue with extended half-life via DAC conjugation. Promotes sustained GH elevation over several days.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="IGF-1 LR3">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="IGF-1 LR3" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="Ipamorelin" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Ipamorelin</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="Ipamorelin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>711.85 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">IGF-1 LR3</h3>
-            <p class="pep-card-desc">Long-acting analogue of insulin-like growth factor 1 with reduced IGF-binding protein affinity. Researched for anabolic and recovery effects.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Selective growth hormone secretagogue that stimulates GH release without significantly affecting cortisol or prolactin levels.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="MK-677">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="MK-677" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="MK-677" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">MK-677</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="MK-677" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>528.67 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~24 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Powder or capsule</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">MK-677 (Ibutamoren)</h3>
-            <p class="pep-card-desc">Non-peptide ghrelin receptor agonist that elevates growth hormone and IGF-1 levels orally. Also studied for sleep quality improvement.</p>
-            <span class="pep-card-route">Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Non-peptide ghrelin receptor agonist that elevates GH and IGF-1 levels orally. Also studied for sleep quality improvement.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="Sermorelin">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Sermorelin" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="Sermorelin" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Sermorelin</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="Sermorelin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>3,357.93 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~10-20 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">Sermorelin</h3>
-            <p class="pep-card-desc">Bioidentical GHRH peptide (first 29 amino acids) that stimulates natural pulsatile growth hormone secretion from the pituitary gland.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Bioidentical GHRH peptide (first 29 amino acids) that stimulates natural pulsatile growth hormone secretion from the pituitary gland.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="Tesamorelin">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Tesamorelin" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="Tesamorelin" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Tesamorelin</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="Tesamorelin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>5,135.90 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~26 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">Tesamorelin</h3>
-            <p class="pep-card-desc">FDA-approved GHRH analogue for reducing visceral adipose tissue. Also investigated for cognitive performance and lipodystrophy management.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">FDA-approved GHRH analogue for reducing visceral adipose tissue. Also investigated for cognitive performance and lipodystrophy management.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="Hexarelin">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Hexarelin" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="IGF-1 LR3" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">IGF-1 LR3</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="IGF-1 LR3" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>9,117.50 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~20-30 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">Hexarelin</h3>
-            <p class="pep-card-desc">Potent growth hormone releasing peptide that stimulates GH secretion via the ghrelin receptor. Also studied for cardioprotective properties.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Long-acting analogue of insulin-like growth factor 1 with reduced IGF-binding protein affinity. Researched for anabolic and recovery effects.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="GHRP-6">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="GHRP-6" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="Hexarelin" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Hexarelin</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="Hexarelin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>887.04 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~70 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">GHRP-6</h3>
-            <p class="pep-card-desc">Growth hormone releasing hexapeptide known to increase appetite alongside GH secretion. One of the earliest synthetic GH secretagogues studied.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Potent growth hormone releasing peptide that stimulates GH secretion via the ghrelin receptor. Also studied for cardioprotective properties.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="GHRP-2">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="GHRP-2" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="GHRP-6" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">GHRP-6</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="GHRP-6" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>873.01 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~15-60 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">GHRP-2</h3>
-            <p class="pep-card-desc">Synthetic agonist of the ghrelin receptor with strong GH-releasing activity. Considered more potent than GHRP-6 with less appetite stimulation.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Growth hormone releasing hexapeptide known to increase appetite alongside GH secretion. One of the earliest synthetic GH secretagogues studied.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="HCG">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="HCG" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="GHRP-2" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">GHRP-2</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="GHRP-2" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>817.97 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~25-30 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">HCG</h3>
-            <p class="pep-card-desc">Human chorionic gonadotropin — glycoprotein hormone that mimics LH activity. Used to support endogenous testosterone production during hormonal protocols.</p>
-            <span class="pep-card-route">Subcutaneous · Intramuscular</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Synthetic agonist of the ghrelin receptor with strong GH-releasing activity. Considered more potent than GHRP-6 with less appetite stimulation.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="Enclomiphene">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Enclomiphene" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="Follistatin-344">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Follistatin-344</h3></div><img src="images/bottle-clear.webp" alt="Follistatin-344" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>~38,000 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>Variable; tissue-dependent</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">Enclomiphene</h3>
-            <p class="pep-card-desc">Trans-isomer of clomiphene that acts as a selective estrogen receptor modulator. Researched for restoring testosterone levels without suppressing fertility.</p>
-            <span class="pep-card-route">Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Activin-binding protein that inhibits myostatin signaling. Investigated in preclinical models for promoting lean muscle tissue development.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="Follistatin-344">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Follistatin-344" loading="lazy">
+        <div class="pdb-card" data-category="growth" data-name="MGF">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Growth Hormone</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">MGF</h3></div><img src="images/bottle-dark.webp" alt="MGF" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>2,867.30 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~5-7 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">Follistatin-344</h3>
-            <p class="pep-card-desc">Activin-binding protein that inhibits myostatin signaling. Investigated in preclinical models for its role in promoting lean muscle tissue development.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Splice variant of IGF-1 expressed in response to mechanical overload. Studied for activating satellite cells and promoting localized muscle repair.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <!-- Recovery -->
-        <a href="#" class="pep-card" data-category="recovery" data-name="BPC-157">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="BPC-157" loading="lazy">
+        <!-- HEALING & RECOVERY -->
+        <div class="pdb-card" data-category="recovery" data-name="BPC-157" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Healing & Recovery</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">BPC-157</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="BPC-157" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>1,419.53 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~4 hours (estimated)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Recovery</span>
-            <h3 class="pep-card-name">BPC-157</h3>
-            <p class="pep-card-desc">Body protection compound derived from gastric juice. Extensively studied in animal models for tendon, ligament, muscle, and gut tissue healing.</p>
-            <span class="pep-card-route">Subcutaneous · Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Body protection compound derived from gastric juice. Extensively studied in animal models for tendon, ligament, muscle, and gut tissue healing.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="recovery" data-name="TB-500">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="TB-500" loading="lazy">
+        <div class="pdb-card" data-category="recovery" data-name="TB-500" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Healing & Recovery</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">TB-500</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="TB-500" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,963.44 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2 minutes (plasma); prolonged tissue effects</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Recovery</span>
-            <h3 class="pep-card-name">TB-500</h3>
-            <p class="pep-card-desc">Synthetic fragment of thymosin beta-4 that upregulates cell-building proteins such as actin. Researched for wound healing and tissue regeneration.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Synthetic fragment of thymosin beta-4 that upregulates cell-building proteins such as actin. Researched for wound healing and tissue regeneration.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="recovery" data-name="Pentadecapeptide">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="BPC-157 + TB-500" loading="lazy">
+        <div class="pdb-card" data-category="recovery" data-name="BPC-157 + TB-500" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Healing & Recovery</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">BPC + TB Blend</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="BPC + TB Blend" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>Blend (varies)</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>Component-dependent</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Recovery</span>
-            <h3 class="pep-card-name">BPC-157 + TB-500 Blend</h3>
-            <p class="pep-card-desc">Combined formulation pairing two recovery peptides for synergistic tissue-repair support. Popular in research protocols targeting connective tissue injuries.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Combined formulation pairing two recovery peptides for synergistic tissue-repair support. Popular in research protocols targeting connective tissue injuries.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="recovery" data-name="KPV">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="KPV" loading="lazy">
+        <div class="pdb-card" data-category="recovery" data-name="KPV" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Healing & Recovery</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">KPV</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="KPV" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>344.45 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>Short; rapidly metabolized</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Recovery</span>
-            <h3 class="pep-card-name">KPV</h3>
-            <p class="pep-card-desc">Tripeptide fragment of alpha-MSH with anti-inflammatory properties. Investigated for gut inflammation, skin conditions, and immune modulation.</p>
-            <span class="pep-card-route">Oral · Topical · Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Tripeptide fragment of alpha-MSH with anti-inflammatory properties. Investigated for gut inflammation, skin conditions, and immune modulation.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="recovery" data-name="Pentosan Polysulfate">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Pentosan Polysulfate" loading="lazy">
+        <div class="pdb-card" data-category="recovery" data-name="Wolverine">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Healing & Recovery</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Wolverine Blend</h3></div><img src="images/bottle-clear.webp" alt="Wolverine" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>Blend (varies)</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>Component-dependent</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Recovery</span>
-            <h3 class="pep-card-name">Pentosan Polysulfate</h3>
-            <p class="pep-card-desc">Semi-synthetic polysulfated xylan studied for joint health and cartilage protection. FDA-approved for interstitial cystitis; researched for osteoarthritis.</p>
-            <span class="pep-card-route">Subcutaneous · Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Multi-peptide recovery blend combining BPC-157, TB-500, and GHK-Cu. Comprehensive tissue-repair approach across multiple healing pathways.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <!-- Longevity -->
-        <a href="#" class="pep-card" data-category="longevity" data-name="Epitalon">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Epitalon" loading="lazy">
+        <div class="pdb-card" data-category="recovery" data-name="Pentosan Polysulfate">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Healing & Recovery</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Pentosan Polysulfate</h3></div><img src="images/bottle-dark.webp" alt="Pentosan" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,000-6,000 Da (avg)</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥95%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~24 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Solution or capsule</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">Epitalon</h3>
-            <p class="pep-card-desc">Tetrapeptide studied for telomerase activation and pineal gland regulation. Russian research suggests potential anti-aging effects on cellular lifespan.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Semi-synthetic polysulfated xylan studied for joint health and cartilage protection. FDA-approved for interstitial cystitis; researched for osteoarthritis.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="longevity" data-name="MOTS-c">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="MOTS-c" loading="lazy">
+        <div class="pdb-card" data-category="recovery" data-name="Cerebrolysin">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Healing & Recovery</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Cerebrolysin</h3></div><img src="images/bottle-clear.webp" alt="Cerebrolysin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>Mixture (&lt;10,000 Da)</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>Standardized</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~60 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Solution for injection</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">MOTS-c</h3>
-            <p class="pep-card-desc">Mitochondria-derived peptide that regulates metabolic homeostasis and exercise-mimetic pathways. Linked to improved insulin sensitivity and cellular energy.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Multi-peptide mixture derived from porcine brain tissue. Clinically used in some countries for stroke recovery, TBI, and neurodegenerative conditions.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="longevity" data-name="Humanin">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Humanin" loading="lazy">
+        <!-- ANTI-AGING / LONGEVITY -->
+        <div class="pdb-card" data-category="longevity" data-name="Epitalon" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Anti-Aging</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Epitalon</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="Epitalon" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>390.35 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2-3 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">Humanin</h3>
-            <p class="pep-card-desc">Mitochondria-encoded neuroprotective peptide. Research suggests roles in cell survival, reducing oxidative stress, and protecting against age-related decline.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Tetrapeptide studied for telomerase activation and pineal gland regulation. Russian research suggests potential anti-aging effects on cellular lifespan.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="longevity" data-name="SS-31">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="SS-31" loading="lazy">
+        <div class="pdb-card" data-category="longevity" data-name="MOTS-c">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Anti-Aging</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">MOTS-c</h3></div><img src="images/bottle-clear.webp" alt="MOTS-c" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>2,174.69 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~4-6 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">SS-31 (Elamipretide)</h3>
-            <p class="pep-card-desc">Mitochondria-targeted tetrapeptide that stabilizes cardiolipin in the inner membrane. In clinical trials for heart failure and mitochondrial diseases.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Mitochondria-derived peptide that regulates metabolic homeostasis and exercise-mimetic pathways. Linked to improved insulin sensitivity and cellular energy.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="longevity" data-name="FOXO4-DRI">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="FOXO4-DRI" loading="lazy">
+        <div class="pdb-card" data-category="longevity" data-name="Humanin">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Anti-Aging</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Humanin</h3></div><img src="images/bottle-dark.webp" alt="Humanin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>2,687.19 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~30 minutes (plasma)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">FOXO4-DRI</h3>
-            <p class="pep-card-desc">Senolytic peptide designed to selectively clear senescent cells by disrupting FOXO4-p53 interaction. Preclinical data shows rejuvenation of aged tissues.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Mitochondria-encoded neuroprotective peptide. Research suggests roles in cell survival, reducing oxidative stress, and protecting against age-related decline.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="longevity" data-name="NAD+">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="NAD+" loading="lazy">
+        <div class="pdb-card" data-category="longevity" data-name="SS-31">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Anti-Aging</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">SS-31 (Elamipretide)</h3></div><img src="images/bottle-clear.webp" alt="SS-31" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>640.77 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~4 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">NAD+</h3>
-            <p class="pep-card-desc">Nicotinamide adenine dinucleotide — essential coenzyme in every living cell. Supplementation studied for reversing age-related NAD+ decline and supporting sirtuins.</p>
-            <span class="pep-card-route">IV · Subcutaneous · Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Mitochondria-targeted tetrapeptide that stabilizes cardiolipin in the inner membrane. In clinical trials for heart failure and mitochondrial diseases.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="longevity" data-name="Glutathione">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Glutathione" loading="lazy">
+        <div class="pdb-card" data-category="longevity" data-name="FOXO4-DRI">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Anti-Aging</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">FOXO4-DRI</h3></div><img src="images/bottle-dark.webp" alt="FOXO4-DRI" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>~4,800 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥95%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>Extended (D-amino acids)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">Glutathione</h3>
-            <p class="pep-card-desc">Master antioxidant tripeptide critical for detoxification and cellular defense. Injectable forms bypass the low oral bioavailability of reduced glutathione.</p>
-            <span class="pep-card-route">IV · Subcutaneous · Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Senolytic peptide designed to selectively clear senescent cells by disrupting FOXO4-p53 interaction. Preclinical data shows rejuvenation of aged tissues.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <!-- Cognitive -->
-        <a href="#" class="pep-card" data-category="cognitive" data-name="Selank">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Selank" loading="lazy">
+        <div class="pdb-card" data-category="longevity" data-name="NAD+" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Anti-Aging</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">NAD+</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="NAD+" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>663.43 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~1-4 hours (IV)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Powder or solution</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Cognitive</span>
-            <h3 class="pep-card-name">Selank</h3>
-            <p class="pep-card-desc">Synthetic analogue of the immunomodulatory peptide tuftsin. Studied for anxiolytic effects and cognitive enhancement without sedation or dependence risk.</p>
-            <span class="pep-card-route">Intranasal</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Essential coenzyme in every living cell. Supplementation studied for reversing age-related NAD+ decline and supporting sirtuin-mediated longevity pathways.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="cognitive" data-name="Semax">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Semax" loading="lazy">
+        <div class="pdb-card" data-category="longevity" data-name="Glutathione" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Anti-Aging</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Glutathione</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="Glutathione" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>307.32 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~1.6 hours (IV)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder or solution</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Cognitive</span>
-            <h3 class="pep-card-name">Semax</h3>
-            <p class="pep-card-desc">Synthetic ACTH analogue (4-10 fragment) developed in Russia as a nootropic. Promotes BDNF expression and has neuroprotective activity in research models.</p>
-            <span class="pep-card-route">Intranasal</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Master antioxidant tripeptide critical for detoxification and cellular defense. Injectable forms bypass the low oral bioavailability of reduced glutathione.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="cognitive" data-name="Dihexa">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Dihexa" loading="lazy">
+        <!-- BRAIN & COGNITIVE -->
+        <div class="pdb-card" data-category="cognitive" data-name="Selank" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Brain & Cognitive</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Selank</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="Selank" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>751.87 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2-3 minutes; effects last hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Nasal spray solution</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Cognitive</span>
-            <h3 class="pep-card-name">Dihexa</h3>
-            <p class="pep-card-desc">Angiotensin IV analogue with potent nootropic activity. Preclinical data suggests it promotes synaptic connectivity and may cross the blood-brain barrier orally.</p>
-            <span class="pep-card-route">Oral · Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Synthetic analogue of the immunomodulatory peptide tuftsin. Studied for anxiolytic effects and cognitive enhancement without sedation or dependence risk.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="cognitive" data-name="P21">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="P21" loading="lazy">
+        <div class="pdb-card" data-category="cognitive" data-name="Semax" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Brain & Cognitive</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Semax</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="Semax" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>813.93 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~3-5 minutes; effects persist</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Nasal spray solution</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Cognitive</span>
-            <h3 class="pep-card-name">P21</h3>
-            <p class="pep-card-desc">Small peptide derived from CNTF that promotes neurogenesis in the hippocampus. Investigated for memory enhancement and neurodegenerative conditions.</p>
-            <span class="pep-card-route">Intranasal · Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Synthetic ACTH analogue (4-10 fragment) developed in Russia as a nootropic. Promotes BDNF expression and has neuroprotective activity in research models.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <!-- Immune -->
-        <a href="#" class="pep-card" data-category="immune" data-name="Thymosin Alpha-1">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Thymosin Alpha-1" loading="lazy">
+        <div class="pdb-card" data-category="cognitive" data-name="Dihexa">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Brain & Cognitive</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Dihexa</h3></div><img src="images/bottle-clear.webp" alt="Dihexa" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>507.63 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~12 hours (oral)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Powder or capsule</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Immune</span>
-            <h3 class="pep-card-name">Thymosin Alpha-1</h3>
-            <p class="pep-card-desc">Thymic peptide that modulates T-cell maturation and dendritic cell function. Approved in multiple countries for hepatitis B and as an immune adjuvant.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Angiotensin IV analogue with potent nootropic activity. Preclinical data suggests it promotes synaptic connectivity and may cross the blood-brain barrier orally.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="immune" data-name="Thymosin Beta-4">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Thymosin Beta-4" loading="lazy">
+        <div class="pdb-card" data-category="cognitive" data-name="Cortagen">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Brain & Cognitive</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Cortagen</h3></div><img src="images/bottle-dark.webp" alt="Cortagen" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>390.43 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2-4 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder or capsule</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Immune</span>
-            <h3 class="pep-card-name">Thymosin Beta-4</h3>
-            <p class="pep-card-desc">Naturally occurring 43-amino-acid peptide involved in tissue repair, cell migration, and anti-inflammatory signaling. The parent molecule of TB-500.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Tetrapeptide bioregulator targeting cerebral cortex function. Part of the Khavinson peptide bioregulator family studied for brain health and neuroplasticity.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="immune" data-name="LL-37">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="LL-37" loading="lazy">
+        <!-- SKIN & COSMETIC -->
+        <div class="pdb-card" data-category="skin" data-name="GHK-Cu" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Skin & Cosmetic</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">GHK-Cu</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="GHK-Cu" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>403.93 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~30 minutes (plasma)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder or serum</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Immune</span>
-            <h3 class="pep-card-name">LL-37</h3>
-            <p class="pep-card-desc">Human cathelicidin antimicrobial peptide with broad-spectrum activity against bacteria, viruses, and fungi. Also modulates innate immune responses.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Copper-binding tripeptide that promotes collagen synthesis, skin remodeling, and wound healing. Also investigated for hair follicle regeneration.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <!-- Skin & Hair -->
-        <a href="#" class="pep-card" data-category="skin" data-name="GHK-Cu">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="GHK-Cu" loading="lazy">
+        <div class="pdb-card" data-category="skin" data-name="Melanotan II" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Skin & Cosmetic</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Melanotan II</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="Melanotan II" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>1,024.18 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~33 minutes</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Skin & Hair</span>
-            <h3 class="pep-card-name">GHK-Cu</h3>
-            <p class="pep-card-desc">Copper-binding tripeptide that promotes collagen synthesis, skin remodeling, and wound healing. Also investigated for hair follicle regeneration.</p>
-            <span class="pep-card-route">Topical · Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Non-selective melanocortin receptor agonist that stimulates melanogenesis for skin pigmentation. Also has effects on appetite and arousal pathways.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="skin" data-name="Melanotan II">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Melanotan II" loading="lazy">
+        <div class="pdb-card" data-category="skin" data-name="AHK-Cu">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Skin & Cosmetic</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">AHK-Cu</h3></div><img src="images/bottle-clear.webp" alt="AHK-Cu" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>~400 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>Short (topical)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Topical serum</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Skin & Hair</span>
-            <h3 class="pep-card-name">Melanotan II</h3>
-            <p class="pep-card-desc">Non-selective melanocortin receptor agonist that stimulates melanogenesis for skin pigmentation. Also has effects on appetite and arousal pathways.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Tripeptide-copper complex studied for hair growth stimulation and scalp health. Promotes dermal papilla cell proliferation in follicular research.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="skin" data-name="Copper Peptides">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Copper Peptides" loading="lazy">
+        <div class="pdb-card" data-category="skin" data-name="Palmitoyl Pentapeptide-4">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Skin & Cosmetic</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Palmitoyl Pentapeptide-4</h3></div><img src="images/bottle-dark.webp" alt="Palmitoyl Pentapeptide-4" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>802.05 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>Topical (local action)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Topical serum</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Skin & Hair</span>
-            <h3 class="pep-card-name">Copper Peptides (AHK-Cu)</h3>
-            <p class="pep-card-desc">Tripeptide-copper complex studied for hair growth stimulation and scalp health. Promotes dermal papilla cell proliferation in follicular research.</p>
-            <span class="pep-card-route">Topical</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Matrikine peptide that signals collagen and elastin production in fibroblasts. Widely used in cosmetic formulations for anti-wrinkle skin applications.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <!-- Sexual Health -->
-        <a href="#" class="pep-card" data-category="sexual" data-name="PT-141">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="PT-141" loading="lazy">
+        <!-- IMMUNE & HEALTH -->
+        <div class="pdb-card" data-category="immune" data-name="Thymosin Alpha-1" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Immune & Health</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Thymosin Alpha-1</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="Thymosin Alpha-1" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>3,108.27 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Sexual Health</span>
-            <h3 class="pep-card-name">PT-141 (Bremelanotide)</h3>
-            <p class="pep-card-desc">Melanocortin-4 receptor agonist FDA-approved for hypoactive sexual desire disorder in women. Acts on central nervous system arousal pathways.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Thymic peptide that modulates T-cell maturation and dendritic cell function. Approved in multiple countries for hepatitis B and as an immune adjuvant.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="sexual" data-name="Kisspeptin">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Kisspeptin" loading="lazy">
+        <div class="pdb-card" data-category="immune" data-name="Thymosin Beta-4">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Immune & Health</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Thymosin Beta-4</h3></div><img src="images/bottle-dark.webp" alt="Thymosin Beta-4" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,963.44 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2 minutes (plasma)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Sexual Health</span>
-            <h3 class="pep-card-name">Kisspeptin</h3>
-            <p class="pep-card-desc">Neuropeptide that triggers GnRH release and governs the reproductive hormone axis. Investigated for fertility treatments and hypogonadism diagnostics.</p>
-            <span class="pep-card-route">Subcutaneous · IV</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Naturally occurring 43-amino-acid peptide involved in tissue repair, cell migration, and anti-inflammatory signaling. The parent molecule of TB-500.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <!-- Sleep -->
-        <a href="#" class="pep-card" data-category="sleep" data-name="DSIP">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="DSIP" loading="lazy">
+        <div class="pdb-card" data-category="immune" data-name="LL-37">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Immune & Health</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">LL-37</h3></div><img src="images/bottle-clear.webp" alt="LL-37" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>4,493.33 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~3-6 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Sleep</span>
-            <h3 class="pep-card-name">DSIP</h3>
-            <p class="pep-card-desc">Delta sleep-inducing peptide that modulates sleep architecture and promotes slow-wave sleep stages. Also studied for stress resilience and pain modulation.</p>
-            <span class="pep-card-route">Subcutaneous · IV</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Human cathelicidin antimicrobial peptide with broad-spectrum activity against bacteria, viruses, and fungi. Also modulates innate immune responses.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <!-- Additional peptides -->
-        <a href="#" class="pep-card" data-category="longevity" data-name="Rapamycin">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Rapamycin" loading="lazy">
+        <div class="pdb-card" data-category="immune" data-name="Thymalin">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Immune & Health</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Thymalin</h3></div><img src="images/bottle-dark.webp" alt="Thymalin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>Mixture (varies)</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>Standardized</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2-4 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Longevity</span>
-            <h3 class="pep-card-name">Rapamycin</h3>
-            <p class="pep-card-desc">mTOR inhibitor with established immunosuppressive use. Low-dose protocols are actively researched for lifespan extension and age-related disease prevention.</p>
-            <span class="pep-card-route">Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Thymic extract peptide complex that supports immune regulation and thymus gland function. Studied alongside Epitalon in Russian longevity research programs.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="recovery" data-name="Cerebrolysin">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Cerebrolysin" loading="lazy">
+        <div class="pdb-card" data-category="immune" data-name="VIP">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Immune & Health</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">VIP</h3></div><img src="images/bottle-clear.webp" alt="VIP" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>3,326.82 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~1-2 minutes (plasma)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder or nasal spray</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Recovery</span>
-            <h3 class="pep-card-name">Cerebrolysin</h3>
-            <p class="pep-card-desc">Multi-peptide mixture derived from porcine brain tissue. Clinically used in some countries for stroke recovery, TBI, and neurodegenerative conditions.</p>
-            <span class="pep-card-route">IV · Intramuscular</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Neuropeptide with immunomodulatory and anti-inflammatory properties. Investigated for chronic inflammatory conditions and mast-cell stabilization.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Orforglipron">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Orforglipron" loading="lazy">
+        <!-- HORMONAL -->
+        <div class="pdb-card" data-category="hormonal" data-name="PT-141" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Hormonal</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">PT-141</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="PT-141" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>1,025.18 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~2.7 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Orforglipron</h3>
-            <p class="pep-card-desc">Non-peptide oral GLP-1 receptor agonist in Phase 3 trials. Could offer the first daily pill alternative to injectable GLP-1 therapies for weight loss.</p>
-            <span class="pep-card-route">Oral</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Melanocortin-4 receptor agonist FDA-approved for hypoactive sexual desire disorder in women. Acts on central nervous system arousal pathways.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="immune" data-name="Thymalin">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Thymalin" loading="lazy">
+        <div class="pdb-card" data-category="hormonal" data-name="Kisspeptin">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Hormonal</span></div></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">Kisspeptin</h3></div><img src="images/bottle-clear.webp" alt="Kisspeptin" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>1,302.50 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥98%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~28 minutes (IV)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Immune</span>
-            <h3 class="pep-card-name">Thymalin</h3>
-            <p class="pep-card-desc">Thymic extract peptide complex that supports immune regulation and thymus gland function. Studied alongside Epitalon in Russian longevity research programs.</p>
-            <span class="pep-card-route">Intramuscular</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Neuropeptide that triggers GnRH release and governs the reproductive hormone axis. Investigated for fertility treatments and hypogonadism diagnostics.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="growth" data-name="MGF">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="MGF" loading="lazy">
+        <div class="pdb-card" data-category="hormonal" data-name="HCG" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Hormonal</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">HCG</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-dark.webp" alt="HCG" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>~36,700 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~24-36 hours</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Growth & Muscle</span>
-            <h3 class="pep-card-name">MGF (Mechano Growth Factor)</h3>
-            <p class="pep-card-desc">Splice variant of IGF-1 expressed in response to mechanical overload. Studied for activating satellite cells and promoting localized muscle repair.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Human chorionic gonadotropin — glycoprotein hormone that mimics LH activity. Used to support endogenous testosterone production during hormonal protocols.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
-        <a href="#" class="pep-card" data-category="cognitive" data-name="Cortagen">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Cortagen" loading="lazy">
+        <!-- SLEEP -->
+        <div class="pdb-card" data-category="sleep" data-name="DSIP" data-available="true">
+          <div class="pdb-card-top"><div class="pdb-card-meta"><span class="pdb-cat-dot"></span><span class="pdb-cat-label">Sleep</span></div><span class="pdb-avail-badge">Available</span></div>
+          <div class="pdb-card-header"><div><h3 class="pdb-card-name">DSIP</h3><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-product-link">Avid Peptides Link</a></div><img src="images/bottle-clear.webp" alt="DSIP" class="pdb-card-bottle"></div>
+          <div class="pdb-card-specs">
+            <div class="pdb-spec"><span>Mol. Weight</span><span>848.81 Da</span></div>
+            <div class="pdb-spec"><span>Purity</span><span>≥99%</span></div>
+            <div class="pdb-spec"><span>Half-Life</span><span>~7-8 minutes (IV)</span></div>
+            <div class="pdb-spec"><span>Form</span><span>Lyophilized powder (white)</span></div>
           </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Cognitive</span>
-            <h3 class="pep-card-name">Cortagen</h3>
-            <p class="pep-card-desc">Tetrapeptide bioregulator targeting cerebral cortex function. Part of the Khavinson peptide bioregulator family studied for brain health and neuroplasticity.</p>
-            <span class="pep-card-route">Subcutaneous · Oral</span>
-          </div>
-        </a>
-
-        <a href="#" class="pep-card" data-category="recovery" data-name="Wolverine">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Wolverine Peptide" loading="lazy">
-          </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Recovery</span>
-            <h3 class="pep-card-name">Wolverine (BPC + TB + GHK)</h3>
-            <p class="pep-card-desc">Multi-peptide recovery blend combining BPC-157, TB-500, and GHK-Cu. Named for its comprehensive tissue-repair approach across multiple healing pathways.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
-
-        <a href="#" class="pep-card" data-category="weight-loss" data-name="Pemvidutide">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="Pemvidutide" loading="lazy">
-          </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Weight Loss</span>
-            <h3 class="pep-card-name">Pemvidutide</h3>
-            <p class="pep-card-desc">Dual GLP-1/glucagon receptor agonist in clinical development for obesity and MASH. Weekly dosing with promising Phase 2 liver fat reduction data.</p>
-            <span class="pep-card-route">Subcutaneous</span>
-          </div>
-        </a>
-
-        <a href="#" class="pep-card" data-category="skin" data-name="Palmitoyl Pentapeptide">
-          <div class="pep-card-img">
-            <img src="images/bottle-dark.webp" alt="Palmitoyl Pentapeptide" loading="lazy">
-          </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Skin & Hair</span>
-            <h3 class="pep-card-name">Palmitoyl Pentapeptide-4</h3>
-            <p class="pep-card-desc">Matrikine peptide that signals collagen and elastin production in fibroblasts. Widely used in cosmetic formulations for anti-wrinkle skin applications.</p>
-            <span class="pep-card-route">Topical</span>
-          </div>
-        </a>
-
-        <a href="#" class="pep-card" data-category="immune" data-name="VIP">
-          <div class="pep-card-img">
-            <img src="images/bottle-clear.webp" alt="VIP" loading="lazy">
-          </div>
-          <div class="pep-card-body">
-            <span class="pep-card-cat">Immune</span>
-            <h3 class="pep-card-name">VIP (Vasoactive Intestinal Peptide)</h3>
-            <p class="pep-card-desc">Neuropeptide with immunomodulatory and anti-inflammatory properties. Investigated for chronic inflammatory conditions and mast-cell stabilization.</p>
-            <span class="pep-card-route">Intranasal · Subcutaneous</span>
-          </div>
-        </a>
+          <p class="pdb-card-desc">Delta sleep-inducing peptide that modulates sleep architecture and promotes slow-wave sleep stages. Also studied for stress resilience and pain modulation.</p>
+          <div class="pdb-card-actions"><a href="#" class="pdb-btn-guide">Read Guide <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://avidpeptides.com/shop/" target="_blank" class="pdb-btn-buy">Buy <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M12 4H6M12 4v6"/></svg></a></div>
+        </div>
 
       </div>
 
-      <div class="pep-no-results" id="pepNoResults" style="display:none;">
+      <div class="pdb-no-results" id="pepNoResults" style="display:none;">
         <p>No peptides found matching your search.</p>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/" class="logo">
-            <div class="logo-icon">Pp</div>
-            Peptidepidia
-          </a>
+          <a href="/" class="logo"><div class="logo-icon">Pp</div>Peptidepidia</a>
           <p class="footer-desc">Research-driven peptide guides, dosing references, and evidence summaries for informed exploration of peptide science.</p>
         </div>
         <div>
@@ -777,12 +839,10 @@
           </div>
         </div>
         <div>
-          <h4 class="footer-col-title">02 · Categories</h4>
+          <h4 class="footer-col-title">02 · Shop</h4>
           <div class="footer-links">
-            <a href="#" class="footer-link">Weight Loss</a>
-            <a href="#" class="footer-link">Growth & Muscle</a>
-            <a href="#" class="footer-link">Recovery</a>
-            <a href="#" class="footer-link">Longevity</a>
+            <a href="https://avidpeptides.com/shop/" target="_blank" class="footer-link">Buy Peptides</a>
+            <a href="https://avidpeptides.com/" target="_blank" class="footer-link">Avid Peptides</a>
           </div>
         </div>
         <div>
@@ -795,11 +855,7 @@
       </div>
       <div class="footer-bottom">
         <span class="footer-copy">&copy; 2024 Peptidepidia</span>
-        <div class="footer-legal">
-          <a href="#">Disclaimer</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms</a>
-        </div>
+        <div class="footer-legal"><a href="#">Disclaimer</a><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
       </div>
     </div>
   </footer>

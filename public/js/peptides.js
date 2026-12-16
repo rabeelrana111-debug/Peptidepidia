@@ -1,45 +1,75 @@
 document.addEventListener('DOMContentLoaded', () => {
   const search = document.getElementById('pepSearch');
-  const filters = document.querySelectorAll('.pep-filter');
-  const cards = document.querySelectorAll('.pep-card');
-  const count = document.getElementById('pepCount');
+  const filters = document.querySelectorAll('.pdb-filter');
+  const cards = document.querySelectorAll('.pdb-card');
+  const countEl = document.getElementById('pepCount');
   const noResults = document.getElementById('pepNoResults');
-  const grid = document.getElementById('pepGrid');
   let activeFilter = 'all';
 
-  function updateView() {
-    const query = search.value.toLowerCase().trim();
+  function updateCounts() {
+    filters.forEach(btn => {
+      const f = btn.dataset.filter;
+      if (f === 'all') return;
+      const n = document.querySelectorAll(`.pdb-card[data-category="${f}"]`).length;
+      const span = btn.querySelector('.pdb-filter-count');
+      if (span) span.textContent = n;
+    });
+  }
+
+  function applyFilters() {
+    const q = search.value.toLowerCase().trim();
     let visible = 0;
+    let available = 0;
 
     cards.forEach(card => {
+      const cat = card.dataset.category;
       const name = card.dataset.name.toLowerCase();
-      const category = card.dataset.category;
-      const matchesFilter = activeFilter === 'all' || category === activeFilter;
-      const matchesSearch = !query || name.includes(query);
-
-      if (matchesFilter && matchesSearch) {
-        card.classList.remove('hidden');
+      const text = card.textContent.toLowerCase();
+      const matchFilter = activeFilter === 'all' || cat === activeFilter;
+      const matchSearch = !q || name.includes(q) || text.includes(q);
+      const show = matchFilter && matchSearch;
+      card.classList.toggle('hidden', !show);
+      if (show) {
         visible++;
-      } else {
-        card.classList.add('hidden');
+        if (card.dataset.available) available++;
       }
     });
 
-    count.textContent = visible + (visible === 1 ? ' peptide' : ' peptides');
-    noResults.style.display = visible === 0 ? 'block' : 'none';
-    grid.style.display = visible === 0 ? 'none' : '';
+    countEl.innerHTML = `Showing <strong>${visible}</strong> peptide${visible !== 1 ? 's' : ''}`;
+    const availEl = document.querySelector('.pdb-available');
+    if (availEl) availEl.innerHTML = `<strong>${available}</strong> available to buy`;
+    noResults.style.display = visible === 0 ? '' : 'none';
   }
 
   filters.forEach(btn => {
     btn.addEventListener('click', () => {
-      filters.forEach(f => f.classList.remove('active'));
+      filters.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       activeFilter = btn.dataset.filter;
-      updateView();
+      applyFilters();
     });
   });
 
-  search.addEventListener('input', updateView);
+  search.addEventListener('input', applyFilters);
 
-  updateView();
+  updateCounts();
+  applyFilters();
+
+  // Header scroll
+  const header = document.querySelector('.header');
+  if (header) {
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+  }
+
+  // Mobile menu
+  const menuBtn = document.querySelector('.mobile-menu-btn');
+  const nav = document.querySelector('.nav');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      nav.classList.toggle('open');
+    });
+  }
 });
