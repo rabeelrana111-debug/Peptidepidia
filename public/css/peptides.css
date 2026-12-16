@@ -1,0 +1,231 @@
+/* ===== PEPTIDE DATABASE PAGE ===== */
+
+.pep-hero {
+  padding: 120px 0 48px;
+}
+
+.pep-hero-title {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 8px 0 16px;
+}
+
+.pep-hero-desc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.pep-search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  gap: 12px;
+  margin-bottom: 24px;
+  transition: border-color 0.2s;
+}
+
+.pep-search-bar:focus-within {
+  border-color: var(--gold-dim);
+}
+
+.pep-search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.pep-search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.pep-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.pep-search-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.pep-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pep-filter {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  background: transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.pep-filter:hover {
+  border-color: var(--gold-dim);
+  color: var(--text-primary);
+}
+
+.pep-filter.active {
+  background: var(--gold);
+  color: #0a0a0a;
+  border-color: var(--gold);
+  font-weight: 600;
+}
+
+/* ===== PEPTIDE GRID ===== */
+
+.pep-database {
+  padding: 32px 0 100px;
+}
+
+.pep-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.pep-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.pep-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.pep-card-img {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.pep-card-img img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+
+.pep-card:hover .pep-card-img img {
+  transform: scale(1.08);
+}
+
+.pep-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pep-card-cat {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.pep-card-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.pep-card-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.pep-card-route {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+/* No Results */
+.pep-no-results {
+  text-align: center;
+  padding: 80px 0;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* Hidden state for filtering */
+.pep-card.hidden {
+  display: none;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1200px) {
+  .pep-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .pep-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pep-hero-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pep-grid {
+    grid-template-columns: 1fr;
+  }
+  .pep-hero-title {
+    font-size: 28px;
+  }
+  .pep-filters {
+    gap: 6px;
+  }
+  .pep-filter {
+    font-size: 12px;
+    padding: 6px 14px;
+  }
+}
