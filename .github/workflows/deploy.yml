@@ -23,4 +23,3 @@ jobs:
           protocol: ftp
           local-dir: ./public/
           server-dir: ${{ secrets.SFTP_REMOTE_PATH }}
-          dangerous-clean-slate: true
