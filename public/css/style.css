@@ -672,12 +672,16 @@ ul, ol { list-style: none; }
 .featured-corner--br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); border-bottom-right-radius: var(--radius-lg); }
 
 .featured-img {
-  height: 280px;
+  height: 320px;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
+}
+.featured-img-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .featured-badges {
