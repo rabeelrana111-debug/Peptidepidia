@@ -673,47 +673,14 @@ ul, ol { list-style: none; }
 
 .featured-img {
   height: 280px;
-  background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.03));
+  background: #111;
+  background-size: cover;
+  background-position: center;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-}
-
-.featured-img::before {
-  content: '';
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  border: 1px solid var(--border-gold);
-  border-radius: 50%;
-  animation: orbit 20s linear infinite;
-}
-
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(40px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
-}
-
-.featured-img-icon {
-  width: 80px;
-  height: 100px;
-  background: linear-gradient(180deg, rgba(201,168,76,0.3), rgba(201,168,76,0.1));
-  border-radius: 8px 8px 0 0;
-  border: 1px solid var(--border-gold);
-  position: relative;
-}
-
-.featured-img-icon::after {
-  content: 'Pp';
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--gold);
 }
 
 .featured-badges {
