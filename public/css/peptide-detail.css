@@ -518,6 +518,16 @@
   color: var(--text-muted);
   margin-top: 3px;
 }
+a.pd-ref-link { cursor: pointer; }
+a.pd-ref-link:hover { border-color: var(--gold); }
+.pd-ref-external {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+a.pd-ref-link:hover .pd-ref-external { opacity: 1; color: var(--gold); }
 
 /* Responsive */
 @media (max-width: 1024px) {
