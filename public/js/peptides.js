@@ -53,6 +53,18 @@ document.addEventListener('DOMContentLoaded', () => {
   search.addEventListener('input', applyFilters);
 
   updateCounts();
+
+  // Apply filter from URL hash (e.g., #weight-loss)
+  const hash = window.location.hash.replace('#', '');
+  if (hash) {
+    const matchBtn = [...filters].find(b => b.dataset.filter === hash);
+    if (matchBtn) {
+      filters.forEach(b => b.classList.remove('active'));
+      matchBtn.classList.add('active');
+      activeFilter = hash;
+    }
+  }
+
   applyFilters();
 
   // Header scroll
