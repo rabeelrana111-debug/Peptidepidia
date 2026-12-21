@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/guides.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/guides.css?v=3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23e84393'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='900' fill='%230a0a0a'>Pp</text></svg>">
 </head>
 <body>
@@ -22,7 +22,7 @@
         <span class="logo-text">Peptidepidia</span>
       </a>
       <nav class="nav">
-        <a href="index.html" class="nav-link"><span class="nav-num">01</span> Peptide Guides</a>
+        <a href="guides.html" class="nav-link"><span class="nav-num">01</span> Peptide Guides</a>
         <a href="peptides.html" class="nav-link"><span class="nav-num">02</span> Peptide Database</a>
         <a href="calculators.html" class="nav-link"><span class="nav-num">03</span> Calculators</a>
         <a href="index.html#dosing" class="nav-link"><span class="nav-num">04</span> Dosing Reference</a>
@@ -35,25 +35,111 @@
   <!-- HERO -->
   <section class="guides-hero">
     <div class="container">
-      <h1 class="guides-hero-title">Peptide Guides<br>& Research Articles</h1>
-      <p class="guides-hero-desc">Evidence-based guides covering peptide mechanisms, clinical trial data, dosing protocols, and practical references. Each article includes scientific citations with direct links to published research.</p>
+      <div class="guides-hero-label">Research & Guides</div>
+      <h1 class="guides-hero-title">Peptide Science,<br>Explained</h1>
+      <p class="guides-hero-desc">Evidence-based guides with scientific citations. Covering mechanisms, clinical data, dosing protocols, and practical references.</p>
     </div>
   </section>
 
-  <!-- GUIDES GRID -->
+  <!-- FEATURED + ARTICLE LIST -->
+  <section class="guides-featured-section">
+    <div class="container">
+      <div class="guides-featured-layout">
+
+        <!-- Featured Article (Left) -->
+        <a href="guides/dual-triple-incretin-agonists-metabolic-research.html" class="guides-featured-card">
+          <div class="guides-featured-img">
+            <img src="images/guides/featured-dna-pink.webp" alt="Dual and Triple Incretin Agonists">
+            <div class="guides-featured-overlay">
+              <span class="guides-featured-badge">Featured</span>
+            </div>
+          </div>
+          <div class="guides-featured-body">
+            <div class="guides-featured-meta">
+              <span class="guides-featured-cat">Research Guide</span>
+              <span class="guides-featured-sep"></span>
+              <span>Dec 20, 2026</span>
+              <span class="guides-featured-sep"></span>
+              <span>12 min read</span>
+            </div>
+            <h2 class="guides-featured-title">Dual and Triple Incretin Agonists: How Multi-Target Peptides Are Reshaping Metabolic Research</h2>
+            <p class="guides-featured-excerpt">From Tirzepatide's dual mechanism to Retatrutide's triple agonism — an evidence-based look at how multi-receptor peptides are producing weight-loss outcomes that surpass single-target approaches.</p>
+            <span class="guides-featured-cta">Read Article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Article List (Right) -->
+        <div class="guides-article-list">
+          <div class="guides-list-header">Latest Articles</div>
+
+          <a href="guides/nad-therapy-clinics-telehealth-protocols.html" class="guides-list-item">
+            <div class="guides-list-img"><img src="images/guides/molecule-teal.webp" alt="NAD+ Therapy"></div>
+            <div class="guides-list-body">
+              <div class="guides-list-meta"><span class="guides-list-cat">Practical Guide</span><span>Dec 17, 2026</span><span>11 min</span></div>
+              <div class="guides-list-title">Navigating NAD+ Therapy: Clinics, Telehealth & At-Home Protocols</div>
+            </div>
+            <svg class="guides-list-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a href="guides/semaglutide-vs-tirzepatide-glp1-comparison.html" class="guides-list-item">
+            <div class="guides-list-img"><img src="images/guides/dna-blue-orange.webp" alt="GLP-1 Comparison"></div>
+            <div class="guides-list-body">
+              <div class="guides-list-meta"><span class="guides-list-cat">Clinical Review</span><span>Dec 15, 2026</span><span>14 min</span></div>
+              <div class="guides-list-title">Semaglutide vs Tirzepatide: Comparing GLP-1 Agonists</div>
+            </div>
+            <svg class="guides-list-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a href="guides/pt-141-bremelanotide-research-applications.html" class="guides-list-item">
+            <div class="guides-list-img"><img src="images/guides/molecule-blue.png" alt="PT-141 Bremelanotide"></div>
+            <div class="guides-list-body">
+              <div class="guides-list-meta"><span class="guides-list-cat">Deep Dive</span><span>Dec 14, 2026</span><span>10 min</span></div>
+              <div class="guides-list-title">PT-141 (Bremelanotide): FDA-Approved Application & Research</div>
+            </div>
+            <svg class="guides-list-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a href="guides/bpc-157-tb-500-recovery-peptides.html" class="guides-list-item">
+            <div class="guides-list-img"><img src="images/guides/vials-blue.webp" alt="Recovery Peptides"></div>
+            <div class="guides-list-body">
+              <div class="guides-list-meta"><span class="guides-list-cat">Recovery</span><span>Dec 12, 2026</span><span>11 min</span></div>
+              <div class="guides-list-title">BPC-157 & TB-500: The Science Behind Peptide Recovery</div>
+            </div>
+            <svg class="guides-list-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a href="guides/5-amino-1mq-oral-vs-injectable-bioavailability.html" class="guides-list-item">
+            <div class="guides-list-img"><img src="images/guides/vial-syringe.webp" alt="5-Amino-1MQ"></div>
+            <div class="guides-list-body">
+              <div class="guides-list-meta"><span class="guides-list-cat">Comparison</span><span>Dec 11, 2026</span><span>10 min</span></div>
+              <div class="guides-list-title">5-Amino-1MQ: Oral vs Injectable Routes & Bioavailability</div>
+            </div>
+            <svg class="guides-list-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL GUIDES GRID -->
   <section class="guides-grid-section">
     <div class="container">
+      <div class="guides-grid-header">
+        <h2 class="guides-grid-label">All Guides & Articles</h2>
+        <span class="guides-grid-count">10 articles</span>
+      </div>
       <div class="guides-grid">
 
-        <!-- Guide 1: Beginner's Guide -->
         <a href="guides/peptide-therapy-beginners-guide.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/peptide-strands-dark.webp" alt="Peptide Therapy 101" class="guide-card-img"></div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-category">Education</span>
               <span class="guide-card-date">Dec 18, 2026</span>
             </div>
             <h2 class="guide-card-title">Peptide Therapy 101: A Beginner's Guide to Research Peptides</h2>
-            <p class="guide-card-excerpt">What are peptides, how do they work, and what does the evidence say? A comprehensive introduction covering categories, routes of administration, reconstitution, and safety considerations.</p>
+            <p class="guide-card-excerpt">What are peptides, how do they work, and what does the evidence say? A comprehensive introduction.</p>
             <div class="guide-card-footer">
               <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               <span class="guide-card-time">12 min read</span>
@@ -61,31 +147,31 @@
           </div>
         </a>
 
-        <!-- Guide 2: Semaglutide vs Tirzepatide -->
-        <a href="guides/semaglutide-vs-tirzepatide-glp1-comparison.html" class="guide-card">
+        <a href="guides/dual-triple-incretin-agonists-metabolic-research.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/featured-dna-pink.webp" alt="Incretin Agonists" class="guide-card-img"></div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
-              <span class="guide-card-category">Weight Loss</span>
-              <span class="guide-card-date">Dec 15, 2026</span>
+              <span class="guide-card-category">Research Guide</span>
+              <span class="guide-card-date">Dec 20, 2026</span>
             </div>
-            <h2 class="guide-card-title">Semaglutide vs Tirzepatide: Comparing GLP-1 Agonists for Weight Management</h2>
-            <p class="guide-card-excerpt">An evidence-based comparison of the two most clinically validated weight management peptides, drawing from the STEP and SURMOUNT trial programs with head-to-head data.</p>
+            <h2 class="guide-card-title">Dual and Triple Incretin Agonists: Reshaping Metabolic Research</h2>
+            <p class="guide-card-excerpt">From Tirzepatide to Retatrutide — how multi-receptor peptides are producing unprecedented results.</p>
             <div class="guide-card-footer">
               <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-              <span class="guide-card-time">14 min read</span>
+              <span class="guide-card-time">12 min read</span>
             </div>
           </div>
         </a>
 
-        <!-- Guide 3: BPC-157 & TB-500 -->
-        <a href="guides/bpc-157-tb-500-recovery-peptides.html" class="guide-card">
+        <a href="guides/nad-therapy-clinics-telehealth-protocols.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/molecule-teal.webp" alt="NAD+ Therapy" class="guide-card-img"></div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
-              <span class="guide-card-category">Recovery</span>
-              <span class="guide-card-date">Dec 12, 2026</span>
+              <span class="guide-card-category">Practical Guide</span>
+              <span class="guide-card-date">Dec 17, 2026</span>
             </div>
-            <h2 class="guide-card-title">BPC-157 & TB-500: The Science Behind Peptide Recovery</h2>
-            <p class="guide-card-excerpt">Examining the preclinical evidence for BPC-157 and TB-500 individually and in combination — mechanisms of action, research applications, and current limitations.</p>
+            <h2 class="guide-card-title">Navigating NAD+ Therapy: Clinics, Telehealth & At-Home Protocols</h2>
+            <p class="guide-card-excerpt">An evidence-based examination of NAD+ delivery methods and what to look for in therapy options.</p>
             <div class="guide-card-footer">
               <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               <span class="guide-card-time">11 min read</span>
@@ -93,31 +179,31 @@
           </div>
         </a>
 
-        <!-- Guide 4: GH Peptides -->
-        <a href="guides/growth-hormone-peptides-cjc-ipamorelin-sermorelin.html" class="guide-card">
+        <a href="guides/semaglutide-vs-tirzepatide-glp1-comparison.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/dna-blue-orange.webp" alt="GLP-1 Comparison" class="guide-card-img"></div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
-              <span class="guide-card-category">Growth Hormone</span>
-              <span class="guide-card-date">Dec 10, 2026</span>
+              <span class="guide-card-category">Weight Loss</span>
+              <span class="guide-card-date">Dec 15, 2026</span>
             </div>
-            <h2 class="guide-card-title">Growth Hormone Peptides: CJC-1295, Ipamorelin & Sermorelin Compared</h2>
-            <p class="guide-card-excerpt">A comparative analysis of the three most popular GH secretagogues — their mechanisms, clinical evidence, combination protocols, and how they differ from exogenous HGH.</p>
+            <h2 class="guide-card-title">Semaglutide vs Tirzepatide: Comparing GLP-1 Agonists for Weight Management</h2>
+            <p class="guide-card-excerpt">An evidence-based comparison drawing from STEP and SURMOUNT trial programs.</p>
             <div class="guide-card-footer">
               <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-              <span class="guide-card-time">13 min read</span>
+              <span class="guide-card-time">14 min read</span>
             </div>
           </div>
         </a>
 
-        <!-- Guide 5: Epitalon & Longevity -->
-        <a href="guides/epitalon-telomeres-longevity-research.html" class="guide-card">
+        <a href="guides/pt-141-bremelanotide-research-applications.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/molecule-blue.png" alt="PT-141 Research" class="guide-card-img"></div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
-              <span class="guide-card-category">Longevity</span>
-              <span class="guide-card-date">Dec 8, 2026</span>
+              <span class="guide-card-category">Deep Dive</span>
+              <span class="guide-card-date">Dec 14, 2026</span>
             </div>
-            <h2 class="guide-card-title">Epitalon and Telomere Biology: What the Research Shows</h2>
-            <p class="guide-card-excerpt">Reviewing the evidence on Epitalon's potential telomerase-activating properties, the broader science of telomere biology, and other longevity peptides including MOTS-c and SS-31.</p>
+            <h2 class="guide-card-title">PT-141 (Bremelanotide): FDA-Approved Application & Ongoing Research</h2>
+            <p class="guide-card-excerpt">The first FDA-approved on-demand treatment for HSDD — examining the clinical evidence and mechanism.</p>
             <div class="guide-card-footer">
               <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               <span class="guide-card-time">10 min read</span>
@@ -125,15 +211,79 @@
           </div>
         </a>
 
-        <!-- Guide 6: Reconstitution & Dosing -->
+        <a href="guides/bpc-157-tb-500-recovery-peptides.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/vials-blue.webp" alt="Recovery Peptides" class="guide-card-img"></div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-category">Recovery</span>
+              <span class="guide-card-date">Dec 12, 2026</span>
+            </div>
+            <h2 class="guide-card-title">BPC-157 & TB-500: The Science Behind Peptide Recovery</h2>
+            <p class="guide-card-excerpt">Examining the preclinical evidence for BPC-157 and TB-500 — mechanisms, applications, and limitations.</p>
+            <div class="guide-card-footer">
+              <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="guide-card-time">11 min read</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="guides/5-amino-1mq-oral-vs-injectable-bioavailability.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/vial-syringe.webp" alt="5-Amino-1MQ" class="guide-card-img"></div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-category">Comparison</span>
+              <span class="guide-card-date">Dec 11, 2026</span>
+            </div>
+            <h2 class="guide-card-title">5-Amino-1MQ: Oral vs Injectable Routes — Bioavailability Evidence</h2>
+            <p class="guide-card-excerpt">A small-molecule NNMT inhibitor available in both oral and injectable forms — what the research says.</p>
+            <div class="guide-card-footer">
+              <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="guide-card-time">10 min read</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="guides/growth-hormone-peptides-cjc-ipamorelin-sermorelin.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/cat-growth-strength.webp" alt="Growth Hormone Peptides" class="guide-card-img"></div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-category">Growth Hormone</span>
+              <span class="guide-card-date">Dec 10, 2026</span>
+            </div>
+            <h2 class="guide-card-title">Growth Hormone Peptides: CJC-1295, Ipamorelin & Sermorelin Compared</h2>
+            <p class="guide-card-excerpt">A comparative analysis of the three most popular GH secretagogues.</p>
+            <div class="guide-card-footer">
+              <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="guide-card-time">13 min read</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="guides/epitalon-telomeres-longevity-research.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/cat-cellular-wellness.webp" alt="Epitalon & Longevity" class="guide-card-img"></div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-category">Longevity</span>
+              <span class="guide-card-date">Dec 8, 2026</span>
+            </div>
+            <h2 class="guide-card-title">Epitalon and Telomere Biology: What the Research Shows</h2>
+            <p class="guide-card-excerpt">Reviewing the evidence on Epitalon's potential telomerase-activating properties and telomere biology.</p>
+            <div class="guide-card-footer">
+              <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              <span class="guide-card-time">10 min read</span>
+            </div>
+          </div>
+        </a>
+
         <a href="guides/peptide-reconstitution-storage-dosing-guide.html" class="guide-card">
+          <div class="guide-card-img-wrap"><img src="images/guides/vial-syringe.webp" alt="Reconstitution Guide" class="guide-card-img"></div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-category">Education</span>
               <span class="guide-card-date">Dec 5, 2026</span>
             </div>
             <h2 class="guide-card-title">Peptide Reconstitution, Storage & Dosing: A Practical Reference</h2>
-            <p class="guide-card-excerpt">Step-by-step protocols for reconstituting lyophilized peptides, calculating concentrations and doses, proper storage, injection technique, and common mistakes to avoid.</p>
+            <p class="guide-card-excerpt">Step-by-step protocols for reconstituting, calculating doses, storage, and injection technique.</p>
             <div class="guide-card-footer">
               <span class="guide-card-read">Read Guide <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               <span class="guide-card-time">9 min read</span>
@@ -172,22 +322,11 @@
   </footer>
 
   <script>
-    // Header scroll
     const header = document.querySelector('.header');
-    if (header) {
-      window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 20);
-      });
-    }
-    // Mobile menu
+    if (header) window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
     const menuBtn = document.querySelector('.mobile-menu-btn');
     const nav = document.querySelector('.nav');
-    if (menuBtn && nav) {
-      menuBtn.addEventListener('click', () => {
-        menuBtn.classList.toggle('active');
-        nav.classList.toggle('open');
-      });
-    }
+    if (menuBtn && nav) menuBtn.addEventListener('click', () => { menuBtn.classList.toggle('active'); nav.classList.toggle('open'); });
   </script>
 
 </body>
