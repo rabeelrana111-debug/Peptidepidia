@@ -163,12 +163,22 @@ a.guide-ref-item:hover .guide-ref-external{opacity:1;color:var(--gold)}
 }
 @media(max-width:640px){
   .guides-hero{padding:100px 0 32px}
-  .guides-featured-img{height:200px}
+  .guides-hero-title{font-size:clamp(1.6rem,6vw,2.2rem)}
+  .guides-featured-img{height:180px}
+  .guides-featured-body{padding:20px}
+  .guides-featured-title{font-size:1.15rem}
+  .guides-featured-excerpt{font-size:.84rem}
   .guides-grid{grid-template-columns:1fr}
+  .guides-grid-section{padding:40px 0 60px}
+  .guide-card-img-wrap{height:150px}
+  .guide-card-body{padding:16px}
+  .guide-card-title{font-size:.95rem}
   .guide-sidebar{grid-template-columns:1fr}
-  .guide-title{font-size:1.6rem}
-  .guide-section-title{font-size:1.15rem}
+  .guide-layout{gap:24px}
+  .guide-title{font-size:1.5rem}
+  .guide-section-title{font-size:1.1rem}
+  .guide-article{padding:24px 0 60px}
   .guides-list-img{width:56px;height:56px}
-  .guides-list-title{font-size:.88rem}
-  .guides-featured-title{font-size:1.25rem}
+  .guides-list-item{padding:12px 8px}
+  .guides-list-title{font-size:.85rem}
 }
