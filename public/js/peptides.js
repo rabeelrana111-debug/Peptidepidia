@@ -41,6 +41,26 @@ document.addEventListener('DOMContentLoaded', () => {
     noResults.style.display = visible === 0 ? '' : 'none';
   }
 
+  function activateFilter(filterValue) {
+    const matchBtn = [...filters].find(b => b.dataset.filter === filterValue);
+    if (matchBtn) {
+      filters.forEach(b => b.classList.remove('active'));
+      matchBtn.classList.add('active');
+      activeFilter = filterValue;
+      applyFilters();
+      matchBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  }
+
+  function applyHashFilter() {
+    const hash = window.location.hash.replace('#', '');
+    if (hash) {
+      activateFilter(hash);
+    } else {
+      activateFilter('all');
+    }
+  }
+
   filters.forEach(btn => {
     btn.addEventListener('click', () => {
       filters.forEach(b => b.classList.remove('active'));
@@ -53,19 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
   search.addEventListener('input', applyFilters);
 
   updateCounts();
+  applyHashFilter();
 
-  // Apply filter from URL hash (e.g., #weight-loss)
-  const hash = window.location.hash.replace('#', '');
-  if (hash) {
-    const matchBtn = [...filters].find(b => b.dataset.filter === hash);
-    if (matchBtn) {
-      filters.forEach(b => b.classList.remove('active'));
-      matchBtn.classList.add('active');
-      activeFilter = hash;
-    }
-  }
-
-  applyFilters();
+  // Listen for hash changes (e.g., back/forward navigation)
+  window.addEventListener('hashchange', applyHashFilter);
 
   // Header scroll
   const header = document.querySelector('.header');
